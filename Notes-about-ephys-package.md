@@ -3,32 +3,69 @@ Overview
 
 ### What?
 
-* **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication**
+* **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication** (codename *phy*)
     * including interactive dataviz, spike sorting (automatic and manual), spike sorting research, data analysis, publication-ready plotting
-* **Secondary goal**: let biologists move away from MATLAB...
-* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik. These users already use MATLAB so they do know how to program.
+* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik + MATLAB for data analysis
+
+
+### Why?
+
+* Simplify the workflow for HD-MEA data analysis.
+    * Today: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of languages, file formats, software, programming languages, which makes the analysis process tedious, error-prone, not reproducible.
+    * Future: IPython notebook with kwiklib (data I/O) and phy (ephys package). Unified framework, single programming language, reproducibility with the IPython notebook.
+    
+* Let biologists move away from MATLAB to Python. If you still need to be convinced:
+    * http://lorenabarba.com/blog/why-i-push-for-python/
+    * http://metarabbit.wordpress.com/2013/10/18/why-python-is-better-than-matlab-for-scientific-software/
+    * http://www.stat.washington.edu/~hoytak/blog/whypython.html
+    * http://cyrille.rossant.net/why-using-python-for-scientific-computing/
+
+* Let users be in control of their data.
+    * Today: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
+    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors.
+    
+* Make *our* lives easier.
+    * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa are not.
+    
+    
+### Is this really needed? What's wrong with the current code base?
+
+* The current software works fine and will continue to work for 1-2 years.
+* **phy will not replace our current software before 2015 at the very earliest**.
+* We'll continue to maintain KlustaSuite in the foreseable future.
+* But the overall software suite is not *scalable*: as we get more and more data, bigger and bigger data, the software is going to become the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
+* 1-2 developers is not enough to maintain a sustainable software project of this scale -- we need more contributors, and the current codebase makes it really hard.
+* Lot of dependencies ==> maintenance burden (especially regarding Pandas, PyTables, PyQt, all of these dependencies being dropped in phy).
+* KlustaSuite not compatible with Python 3 ==> need to upgrade (like klusters)
+* Idem with Qt4 ==> Qt5 (available for a few years already).
+* Users need to be in control of their data so that they don't depend on us exclusively.
+* Need to adopt strong software engineering practices, as for existing EEG/MEG/MRI Python software (see below)
+
 
 ### Change of paradigm
 
-* Associated goal: **let biologists change from GUI thinking to programmatic thinking**
+* **Let biologists change from GUI thinking to programmatic thinking**
     * why? more powerful, flexible, customizable, maintainable, reproducible, etc.
     * it's done in MRI, MEG, EEG data already. electrophysiology needs to catch up
 * 99% of the use-cases: interactive in the IPython notebook first (or CLI second). **No big GUI**! No File>Open, etc., just interactive stuff (like in MATLAB). GUIs for visualization only, not manipulation. There are rare exceptions, but the manipulation should be *minimal* (eg 2-3 buttons, example of KlustaViewa's wizard). 100% of the data manipulation must be doable with a programmatic API (scripting). GUI actions and keyboard shortcuts just for interactive viz + shortcuts to Python functions.
 
+
 ### Scope
 
 * **In scope: everything related to electrophysiological data**
-    * Extracellular, including raw data, LFP, spike sorting, etc.
+    * now: HD-MEA extracellular data, including raw data, LFP, spike sorting, etc.
     * later: intracellular possible if there are contributors
-    * much later: EEG? optical imaging? etc. if there are contributors, basically everything that is not brain imaging...
+    * much later: EEG? optical imaging? etc. if there are contributors, basically everything that is not brain imaging
 * Out of scope: stimulus generation, neuron simulation
 * **No data I/O or file format specific code in that repo**! Data I/O in kwiklib or Neo exclusively 
     * what about probes? Should the PRB format be part of kwiklib or not?
 * Similar to nipy (neuroimaging), MNE (MEEG), astropy (astrophysics data), biopython (genomics)...
 
 
-### Contributors
+### Contributors and target users
 
+* At first, the framework should be developed for us (CR, MH, SK) and for other people in the lab who are interested (internal project)
+* Need to find power users and contributors experienced in (or willing to learn) Python.
 
 
 Features
