@@ -5,13 +5,13 @@ Overview
 
 * **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication** (codename *phy*)
     * including interactive dataviz, spike sorting (automatic and manual), spike sorting research, data analysis, publication-ready plotting
-* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik + MATLAB for data analysis
+* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik + MATLAB for data analysis.
 
 
 ### Why?
 
 * Simplify the workflow for HD-MEA data analysis.
-    * Today: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of languages, file formats, software, programming languages, which makes the analysis process tedious, error-prone, not reproducible.
+    * Today: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
     * Future: IPython notebook with kwiklib (data I/O) and phy (ephys package). Unified framework, single programming language, reproducibility with the IPython notebook.
     
 * Let biologists move away from MATLAB to Python. If you still need to be convinced:
@@ -19,13 +19,15 @@ Overview
     * http://metarabbit.wordpress.com/2013/10/18/why-python-is-better-than-matlab-for-scientific-software/
     * http://www.stat.washington.edu/~hoytak/blog/whypython.html
     * http://cyrille.rossant.net/why-using-python-for-scientific-computing/
-
+    
 * Let users be in control of their data.
     * Today: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
-    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors.
+    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't thing the argument *"users don't know/want to program"* is valid: they're already using MATLAB.
     
 * Make *our* lives easier.
-    * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa are not.
+    * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
+    
+* Opportunity to teach good programming practices (including git and Python) to people in the lab (see for example [Software Carpentry](http://software-carpentry.org/), there are [camps in London](http://hpcarcher.github.io/2014-09-16-imperial/)).
     
     
 ### Is this really needed? What's wrong with the current code base?
@@ -60,12 +62,25 @@ Overview
 * **No data I/O or file format specific code in that repo**! Data I/O in kwiklib or Neo exclusively 
     * what about probes? Should the PRB format be part of kwiklib or not?
 * Similar to nipy (neuroimaging), MNE (MEEG), astropy (astrophysics data), biopython (genomics)...
+* At first: focus on raw data visualization and spike sorting. The rest can come later.
 
 
 ### Contributors and target users
 
-* At first, the framework should be developed for us (CR, MH, SK) and for other people in the lab who are interested (internal project)
+* At first, the framework should be developed primarily for us (CR, MH, SK), then for other people in the lab who are interested (internal project), finally for external users willing to contribute.
 * Need to find power users and contributors experienced in (or willing to learn) Python.
+
+
+### Advantages of using the IPython notebook
+
+* IPython notebook as the main gateway to data analysis in the framework (but not mandatory).
+* Enable easy parallel computing.
+* Enable interactive visualization with Javascript visualization libraries.
+* Enable reproducibility (keep track of all steps to go from raw data to a given figure).
+* Enable distributed work (Python kernel and data on a remote server, rich client on the desktop ==> no need to move the data between servers!).
+* Enable work on mobile devices (smartphones, tablets, chromebooks, etc.).
+* Easy to integrate interactive widgets.
+* Integration with Vispy (GPU-based visualization of big data).
 
 
 Features
@@ -101,7 +116,7 @@ Dependencies
     * viz stuff: matplotlib, vispy
     * data analysis stuff: scipy, scikit-learn
     * interactive computing stuff: ipython
-    * GUI stuff: pyqt (for SG), ipython+vispy (for CR)
+    * GUI stuff: ipython+vispy, Qt in the last resort
     * HPC stuff: pycuda/pyopencl, numba, numexpr
 * **Forbidden dependencies**: pandas and PyTables (PITA...)
 
