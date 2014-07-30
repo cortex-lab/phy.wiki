@@ -1,13 +1,22 @@
-Scope
------
+Overview
+--------
+
+### What?
 
 * **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication**
     * including interactive dataviz, spike sorting (automatic and manual), spike sorting research, data analysis, publication-ready plotting
 * **Secondary goal**: let biologists move away from MATLAB...
-* 99% of the use-cases: interactive in the IPython notebook first (or CLI second). **No big GUI**! No File>Open, etc., just interactive stuff (like in MATLAB). GUIs for visualization only, not manipulation. There are rare exceptions, but the manipulation should be *minimal* (eg 2-3 buttons, example of KlustaViewa's wizard). 100% of the data manipulation must be doable with a programmatic API (scripting). GUI actions and keyboard shortcuts just for interactive viz + shortcuts to Python functions.
-* Associated goal: **let biologists change their GUI thinking to programmatic thinking**
+* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik. These users already use MATLAB so they do know how to program.
+
+### Change of paradigm
+
+* Associated goal: **let biologists change from GUI thinking to programmatic thinking**
     * why? more powerful, flexible, customizable, maintainable, reproducible, etc.
-    * it's done in MRI, MEG, EEG data already. electrophysiology needs to catch up (it's late)!
+    * it's done in MRI, MEG, EEG data already. electrophysiology needs to catch up
+* 99% of the use-cases: interactive in the IPython notebook first (or CLI second). **No big GUI**! No File>Open, etc., just interactive stuff (like in MATLAB). GUIs for visualization only, not manipulation. There are rare exceptions, but the manipulation should be *minimal* (eg 2-3 buttons, example of KlustaViewa's wizard). 100% of the data manipulation must be doable with a programmatic API (scripting). GUI actions and keyboard shortcuts just for interactive viz + shortcuts to Python functions.
+
+### Scope
+
 * **In scope: everything related to electrophysiological data**
     * Extracellular, including raw data, LFP, spike sorting, etc.
     * later: intracellular possible if there are contributors
@@ -16,6 +25,10 @@ Scope
 * **No data I/O or file format specific code in that repo**! Data I/O in kwiklib or Neo exclusively 
     * what about probes? Should the PRB format be part of kwiklib or not?
 * Similar to nipy (neuroimaging), MNE (MEEG), astropy (astrophysics data), biopython (genomics)...
+
+
+### Contributors
+
 
 
 Features
