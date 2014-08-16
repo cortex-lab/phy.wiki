@@ -75,7 +75,7 @@ Overview of *phy*
 
 * At first, the framework should be developed primarily for us (CR, MH, SK), then for other people in the lab who are interested (internal project), finally for external users willing to contribute.
 * Need to find power users and contributors experienced in (or willing to learn) Python.
-* We should have the support of the Mozilla Science Lab through the [Interdisciplinary Programming] project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
+* We should have the support of the Mozilla Science Lab through the [Interdisciplinary Programming](http://mozillascience.org/bringing-researchers-and-developers-together-a-call-for-proposals/) project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
 
 
 ### Advantages of using the IPython notebook
