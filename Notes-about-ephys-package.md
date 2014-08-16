@@ -3,18 +3,22 @@ Overview of *phy*
 
 ### What?
 
-* **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication**
-    * including interactive dataviz, spike sorting (automatic and manual), spike sorting research, data analysis, publication-ready plotting
-* **Target**: experimentalists working with HD-MEA data, already using klusters or kwik + MATLAB for data analysis.
-* **Make our current spike sorting system future-proof** by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt)
-* Ideally, we could have a prototype very soon to sell this framework to big players like Janelia or the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something really solid. Also, possibility to collaborate with open-ephys team.
+* **Goal**: propose a **unified Python-based framework to let electrophysiologists go from raw data to publication**, featuring:
+    * interactive data visualization/exploration
+    * automatic/semi-automatic/manual spike sorting
+    * research on spike sorting algorithms
+    * analysis of sorted data
+    * publication-ready plotting
+* **Target**: researchers in spike sorting algorithms, and experimentalists working with HD-MEA data (notably those already using klusters/klustakwik/MATLAB for data analysis).
+* **Make our current spike sorting system future-proof** by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt).
+* Ideally, we could have a prototype soon to sell this framework to institutions like the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something solid. Also, possibility to collaborate with open-ephys team.
 
 
 ### Why? 
 
 * Simplify the workflow for HD-MEA data analysis.
-    * Today: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
-    * Future: IPython notebook with kwiklib (data I/O) and phy (ephys package). Unified framework, single programming language, reproducibility with the IPython notebook.
+    * **Today**: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
+    * **Future**: IPython notebook with kwiklib (data I/O) and phy (ephys package). Unified framework, single programming language, reproducibility with the IPython notebook.
     
 * Let biologists move away from MATLAB to Python. If you still need to be convinced:
     * http://lorenabarba.com/blog/why-i-push-for-python/
@@ -23,8 +27,8 @@ Overview of *phy*
     * http://cyrille.rossant.net/why-using-python-for-scientific-computing/
     
 * Let users be in control of their data.
-    * Today: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
-    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't think the argument *"users don't know/want to program"* is valid: they're already using MATLAB for everything except spike sorting.
+    * **Today**: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
+    * **Future**: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't think the argument *"users don't know/want to program"* is valid: they're already using MATLAB for everything except spike sorting.
     
 * Make *our* lives easier.
     * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
@@ -34,14 +38,14 @@ Overview of *phy*
     
 ### Is this really needed? What's wrong with the current code base?
 
-* The current software works fine and will continue to work for 1-2 years.
-* **phy will not replace our current software before 2015 at the very earliest**.
+* The current software works fine and will continue to work for several years.
+* **phy will not replace our current software before one year at least**.
 * We'll continue to maintain KlustaSuite in the foreseable future.
 * But the overall software suite is not *scalable*: as we get more and more, bigger and bigger data, the software suite is going to be the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
 * 1-2 developers is not enough to maintain a sustainable software project of this scale -- we need more contributors, and the current codebase makes it really hard.
 * Lot of dependencies ==> maintenance burden (especially regarding Pandas, PyTables, PyQt, all of these dependencies being dropped in phy).
 * KlustaSuite not compatible with Python 3 ==> need to upgrade (like klusters)
-* Idem with Qt4 ==> Qt5 (available for a few years already).
+* Idem with Qt4 ==> Qt5 (Qt5 available for a few years already).
 * Users need to be in control of their data so that they don't depend on us exclusively.
 * Need to adopt strong software engineering practices, as for existing EEG/MEG/MRI Python software (see below)
 
@@ -61,7 +65,7 @@ Overview of *phy*
     * later: intracellular possible if there are contributors
     * much later: EEG? optical imaging? etc. if there are contributors, basically everything that is not brain imaging
 * Out of scope: stimulus generation, neuron simulation
-* **No data I/O or file format specific code in that repo**! Data I/O in kwiklib or Neo exclusively 
+* **No data I/O or file format specific code in that repo**. Data I/O in kwiklib or Neo exclusively 
     * what about probes? Should the PRB format be part of kwiklib or not?
 * Similar to nipy (neuroimaging), MNE (MEEG), astropy (astrophysics data), biopython (genomics)...
 * At first: focus on raw data visualization and spike sorting. The rest can come later.
@@ -71,6 +75,7 @@ Overview of *phy*
 
 * At first, the framework should be developed primarily for us (CR, MH, SK), then for other people in the lab who are interested (internal project), finally for external users willing to contribute.
 * Need to find power users and contributors experienced in (or willing to learn) Python.
+* We should have the support of the Mozilla Science Lab through the [Interdisciplinary Programming] project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
 
 
 ### Advantages of using the IPython notebook
@@ -110,10 +115,9 @@ Features
 Dependencies
 ------------
 
-* Try *very* hard to be **pure Python**, Cython in the *very* last resort only
-  The benefits of being pure Python are huge!
+* Try *very* hard to be **pure Python**, Cython in the *very* last resort only. The benefits of being pure Python are huge!
 * Only mandatory dependency: NumPy
-* Collection of *independent* sub-packages, each subpackage depending on specific Python packages:
+* Collection of mostly independent sub-packages, each subpackage depending on specific Python packages:
     * I/O stuff: kwiklib, neo, h5py
     * viz stuff: matplotlib, vispy
     * data analysis stuff: scipy, scikit-learn
@@ -134,7 +138,7 @@ Packaging
 Technical details
 -----------------
 
-* Need for a special data structure that derives from ndarray, with special index labels (absolute/relative indexing)
+* Need a special data structure that derives from ndarray, with special index labels (absolute/relative indexing)
 * Decide common conventions, data structures, ontology for the objects (like in sklearn and skimage)
 * Data type/units for spike times: int64 exclusively, in samples, for perfect precision. No floating point data type for spike times, or only convert at the last moment.
 * Data structure for a spike train: int64 (N,)
@@ -149,7 +153,7 @@ Technical details
     * can work on tablets for free!
     * easier integration with the interactive IPython session
 * **No custom threading/multiprocessing/socket stuff!** only use existing technologies (IPython)
-* Color package (color maps, generation of n different colors, etc.) in vispy exclusively
+* Color package (color maps, generation of n different colors, etc.) in vispy
 
 
 Good practices
