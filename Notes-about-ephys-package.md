@@ -1,14 +1,16 @@
-Overview
---------
+Overview of *phy*
+-----------------
 
 ### What?
 
-* **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication** (codename *phy*)
+* **Goal**: propose a **single Python package to let electrophysiologists go from raw data to publication**
     * including interactive dataviz, spike sorting (automatic and manual), spike sorting research, data analysis, publication-ready plotting
 * **Target**: experimentalists working with HD-MEA data, already using klusters or kwik + MATLAB for data analysis.
+* **Make our current spike sorting system future-proof** by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt)
+* Ideally, we could have a prototype very soon to sell this framework to big players like Janelia or the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something really solid. Also, possibility to collaborate with open-ephys team.
 
 
-### Why?
+### Why? 
 
 * Simplify the workflow for HD-MEA data analysis.
     * Today: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
@@ -22,7 +24,7 @@ Overview
     
 * Let users be in control of their data.
     * Today: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
-    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't thing the argument *"users don't know/want to program"* is valid: they're already using MATLAB.
+    * Future: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't think the argument *"users don't know/want to program"* is valid: they're already using MATLAB for everything except spike sorting.
     
 * Make *our* lives easier.
     * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
@@ -35,7 +37,7 @@ Overview
 * The current software works fine and will continue to work for 1-2 years.
 * **phy will not replace our current software before 2015 at the very earliest**.
 * We'll continue to maintain KlustaSuite in the foreseable future.
-* But the overall software suite is not *scalable*: as we get more and more data, bigger and bigger data, the software is going to become the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
+* But the overall software suite is not *scalable*: as we get more and more, bigger and bigger data, the software suite is going to be the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
 * 1-2 developers is not enough to maintain a sustainable software project of this scale -- we need more contributors, and the current codebase makes it really hard.
 * Lot of dependencies ==> maintenance burden (especially regarding Pandas, PyTables, PyQt, all of these dependencies being dropped in phy).
 * KlustaSuite not compatible with Python 3 ==> need to upgrade (like klusters)

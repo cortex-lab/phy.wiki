@@ -2,8 +2,9 @@
 * Evolution of the current version
 * Replace PyTables by h5py (more stable, simpler, better maintained)
 * Full klusters <-> kwik conversion tools
+* Clean and user-friendly API for common operations (e.g. cutting files)
 * Full data access API, including out-of-core API
-* May use Cython or C/ctypes for speed
+* Might use Cython or C/ctypes for speed
 * Will evolve slower than phy, so we can afford build packages for all systems when needed
 
 Package structure
