@@ -13,6 +13,7 @@ File format
     * Improve the API.
     * Add complete conversion tools from/to klusters format.
     * Upgrade from PyTables to h5py.
+    * [More info](https://github.com/kwikteam/phy/wiki/Notes-about-the-new-kwiklib).
     
 * Evolution of the file format.
     * Implement sparse arrays.
@@ -35,6 +36,8 @@ Data analysis framework
 
 * Write an interactive analysis framework in the IPython notebook with GUI widgets, d3.js, mpld3, Vispy (start with a prototype of the wizard).
     * Foundations of the future KlustaViewa: interactive widgets in the notebook for semi-automatic workflows (wizard).
+
+* [More info](https://github.com/kwikteam/phy/wiki/Notes-about-ephys-package).
 
 
 Spike sorting algorithms
