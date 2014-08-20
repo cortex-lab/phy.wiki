@@ -13,6 +13,7 @@ Overview of *phy*
     * Researchers in spike sorting
     * Experimentalists working with HD-MEA data (notably those already using klusters/klustakwik/MATLAB for data analysis)
 * **Objective**: make our current spike sorting system future-proof by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt).
+* We can start with the bare minimum (raw visualization + wrappers for our current spike sorting code base).
 * Ideally, we could have a prototype soon to "sell" this framework to institutions like the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something solid. Also, possibility to collaborate with the *open-ephys* team.
 
 
@@ -56,7 +57,7 @@ Overview of *phy*
 
 * **Let biologists change from GUI thinking to programmatic thinking**. Instead of doing analyses in a big, monolithic, hardly maintainable GUI with a limited number of features, users will be in a MATLAB-like programming environment where they'll have full control on their data and analyses.
     * This is more powerful, flexible, customizable, maintainable, and reproducible.
-    * This is already done in MRI, MEG, EEG data. Electrophysiology needs to catch up...
+    * This is already done in MRI, MEG, EEG research. Electrophysiology needs to catch up...
 * Thanks to the IPython notebook, we *can* add light GUI elements (dropdown menus, sliders, buttons...) to control the data and the analyses. But those will merely be *user-friendly shortcuts* to command-line functions. 100% of the processes must be doable with a programmatic API. GUI widgets and keyboard shortcuts are just convenient wrappers to Python functions.
 
 
@@ -118,22 +119,25 @@ Dependencies
 
 * Try hard to be **pure Python**, Cython in the *very* last resort. The benefits of being pure Python are huge: distributing and installing the package is *considerably* simpler.
 * Only mandatory dependency: NumPy
-* Collection of mostly **independent sub-packages**, each subpackage depending on specific Python libraries:
-    * Data I/O: kwiklib, [neo][neuralensemble.org/neo/), h5py
-    * Visualization: matplotlib, vispy
-    * Data analysis: scipy, scikit-learn
+* Collection of mostly **independent subpackages**, each subpackage depending on specific Python libraries:
+    * Data I/O: kwiklib, [neo](neuralensemble.org/neo/), h5py
+    * Visualization: matplotlib, mpld3, Vispy
+    * Data analysis: SciPy, scikit-learn
     * Interactive computing: IPython
     * GUI: IPython
     * HPC: PyCUDA/PyOpenCL, Numba, Numexpr, [Blaze](http://blaze.pydata.org/docs/latest/index.html)
-* **Forbidden dependencies**: Pandas, PyTables, Qt (most reported issues and bugs come from these dependencies). We'll replace Pandas by a single class deriving from `ndarray` in NumPy (supporting arbitrary indexing along the first axis), PyTables by h5py (lighter, easier to use), and Qt by IPython.
+* **Forbidden dependencies**: Pandas, PyTables, Qt (most reported issues and bugs come from these dependencies). We'll replace:
+    * Pandas by a single class deriving from `ndarray` in NumPy (supporting arbitrary indexing along the first axis),
+    * PyTables by h5py (lighter, easier to use),
+    * Qt by IPython.
 
 
 Packaging
 ---------
 
-* We'll only actively support the [**Anaconda**](https://store.continuum.io/cshop/anaconda/) distribution.
-* For local development, we'll use Anaconda 2 with Python 3.4.
-* For automated testing, we'll use Python 2.6+ and Python 3.3+.
+* We'll only actively support the [**Anaconda**](https://store.continuum.io/cshop/anaconda/) distribution. Other Python distributions will probably work fine, but we'll encourage users to use Anaconda.
+* For **local development**, we'll use Anaconda 2 with Python 3.4.
+* For **automated testing**, we'll use Python 2.6+ and Python 3.3+.
 * We'll create binary packages for kwiklib or *phy* on [**binstar**](https://binstar.org/) if they're not pure Python.
 * For the main *phy* package, if it's pure Python, we'll recommend people to use the master version with Git (and put it in the Python path, with an easy command lke `python make dev` to do that reliably on all platforms).
 
