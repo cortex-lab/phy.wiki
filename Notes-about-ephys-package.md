@@ -3,33 +3,35 @@ Overview of *phy*
 
 ### What?
 
-* **Goal**: propose a **unified Python-based framework to let electrophysiologists go from raw data to publication**, featuring:
-    * interactive data visualization/exploration
-    * automatic/semi-automatic/manual spike sorting
-    * research on spike sorting algorithms
-    * analysis of sorted data
-    * publication-ready plotting
-* **Target**: researchers in spike sorting algorithms, and experimentalists working with HD-MEA data (notably those already using klusters/klustakwik/MATLAB for data analysis).
-* **Make our current spike sorting system future-proof** by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt).
-* Ideally, we could have a prototype soon to sell this framework to institutions like the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something solid. Also, possibility to collaborate with open-ephys team.
+* Propose a **unified open source framework for electrophysiological data analysis**. This framework will integrate everything electrophysiologists need to go from raw data to publication, notably:
+    * Interactive raw data visualization/exploration
+    * Automatic/semi-automatic/manual spike sorting
+    * Research on spike sorting algorithms
+    * Post-spike-sorting analysis
+    * Publication-ready plotting
+* **Target audience**
+    * Researchers in spike sorting
+    * Experimentalists working with HD-MEA data (notably those already using klusters/klustakwik/MATLAB for data analysis)
+* **Objective**: make our current spike sorting system future-proof by using recent, well-maintained, robust open source tools and coding practices (IPython, Javascript libraries, GitHub, etc.), and by avoiding aging technologies (Qt).
+* Ideally, we could have a prototype soon to "sell" this framework to institutions like the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something solid. Also, possibility to collaborate with the *open-ephys* team.
 
 
 ### Why? 
 
 * Simplify the workflow for HD-MEA data analysis.
     * **Today**: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
-    * **Future**: IPython notebook with kwiklib (data I/O) and phy (ephys package). Unified framework, single programming language, reproducibility with the IPython notebook.
+    * **Future**: IPython notebook with kwiklib (data I/O) and phy (data analysis). Unified framework, single programming language, reproducibility with the IPython notebook.
     
 * Let biologists move away from MATLAB to Python. If you still need to be convinced:
-    * http://lorenabarba.com/blog/why-i-push-for-python/
-    * http://metarabbit.wordpress.com/2013/10/18/why-python-is-better-than-matlab-for-scientific-software/
-    * http://www.stat.washington.edu/~hoytak/blog/whypython.html
-    * http://cyrille.rossant.net/why-using-python-for-scientific-computing/
+    * [Blog post by Lorena Barba](http://lorenabarba.com/blog/why-i-push-for-python/)
+    * [Blog post by Luis Pedro Coelho]( http://metarabbit.wordpress.com/2013/10/18/why-python-is-better-than-matlab-for-scientific-software/)
+    * [Blog post by Hoyt Koepke](http://www.stat.washington.edu/~hoytak/blog/whypython.html)
+    * [Blog post by Almar Klein](http://www.pyzo.org/python_vs_matlab.html)
     
 * Let users be in control of their data.
-    * **Today**: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
-    * **Future**: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't think the argument *"users don't know/want to program"* is valid: they're already using MATLAB for everything except spike sorting.
-    * Possibility to conduct a [short survey](https://docs.google.com/forms/d/1Tdb6Wx_2dA3TS_VjGBSiD8NZIejH3kV-Rv4xskVy19I/viewform) for all of our current users? Basically asking them whether they'd appreciate to have more control on the spike sorting and data analysis processes, at the expense of having to write code instead of clicking buttons in a GUI.
+    * **Today**: users are prisoners of our software. Need a new feature? We have to do it. We are the sole contributors.
+    * **Future**: users are in full control of their data and analysis process. They have to invest time learning Python, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. Our users already know to program since they're already using MATLAB for everything but spike sorting.
+    * Possibility to conduct a [short survey](https://docs.google.com/forms/d/1Tdb6Wx_2dA3TS_VjGBSiD8NZIejH3kV-Rv4xskVy19I/viewform) for all of our current users. Basically asking them whether they'd appreciate to have more control on the spike sorting and data analysis processes, at the expense of investing time learning Python.
     
 * Make *our* lives easier.
     * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
@@ -39,55 +41,52 @@ Overview of *phy*
     
 ### Is this really needed? What's wrong with the current code base?
 
-* The current software works fine and will continue to work for several years.
-* **phy will not replace our current software before one year at least**.
-* We'll continue to maintain KlustaSuite in the foreseable future.
-* But the overall software suite is not *scalable*: as we get more and more, bigger and bigger data, the software suite is going to be the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
+* The current software works fine and will continue to work for several years. We'll continue to maintain it in the foreseable future.
+* **phy will not replace our current software before quite some time**: the two frameworks will coexist for a while. We can always backport some code from the new framework to the old one (example: moving from Galry to Vispy).
+* Our current software suite is not *scalable*: as we get more and more, bigger and bigger data, our current framework will be the bottleneck. We'll need to do a lot of exploratory research, and the current software won't let us do that.
 * 1-2 developers is not enough to maintain a sustainable software project of this scale -- we need more contributors, and the current codebase makes it really hard.
 * Lot of dependencies ==> maintenance burden (especially regarding Pandas, PyTables, PyQt, all of these dependencies being dropped in phy).
-* KlustaSuite not compatible with Python 3 ==> need to upgrade (like klusters)
-* Idem with Qt4 ==> Qt5 (Qt5 available for a few years already).
+* KlustaSuite is not compatible with Python 3 ==> we would have to upgrade it at some point (like klusters), unless we start the new framework (compatible with Python 2 and Python 3 from day 1).
+* Idem with Qt4 ==> Qt5: Qt5 is available for a few years already, but the current KlustaSuite works with Qt4 only. The new framework won't use Qt at all.
 * Users need to be in control of their data so that they don't depend on us exclusively.
-* Need to adopt strong software engineering practices, as for existing EEG/MEG/MRI Python software (see below)
+* We need to adopt strong software engineering practices, as for existing EEG/MEG/MRI Python software (see below).
 
 
 ### Change of paradigm
 
-* **Let biologists change from GUI thinking to programmatic thinking**
-    * why? more powerful, flexible, customizable, maintainable, reproducible, etc.
-    * it's done in MRI, MEG, EEG data already. electrophysiology needs to catch up
-* 99% of the use-cases: interactive in the IPython notebook first (or CLI second). **No big GUI**! No File>Open, etc., just interactive stuff (like in MATLAB). GUIs for visualization only, not manipulation. There are rare exceptions, but the manipulation should be *minimal* (eg 2-3 buttons, example of KlustaViewa's wizard). 100% of the data manipulation must be doable with a programmatic API (scripting). GUI actions and keyboard shortcuts just for interactive viz + shortcuts to Python functions.
+* **Let biologists change from GUI thinking to programmatic thinking**. Instead of doing analyses in a big, monolithic, hardly maintainable GUI with a limited number of features, users will be in a MATLAB-like programming environment where they'll have full control on their data and analyses.
+    * This is more powerful, flexible, customizable, maintainable, and reproducible.
+    * This is already done in MRI, MEG, EEG data. Electrophysiology needs to catch up...
+* Thanks to the IPython notebook, we *can* add light GUI elements (dropdown menus, sliders, buttons...) to control the data and the analyses. But those will merely be *user-friendly shortcuts* to command-line functions. 100% of the processes must be doable with a programmatic API. GUI widgets and keyboard shortcuts are just convenient wrappers to Python functions.
 
 
 ### Scope
 
 * **In scope: everything related to electrophysiological data**
     * now: HD-MEA extracellular data, including raw data, LFP, spike sorting, etc.
-    * later: intracellular possible if there are contributors
-* Out of scope: stimulus generation, neuron simulation
-* **No data I/O or file format specific code in that repo**. Data I/O in kwiklib or Neo exclusively 
-    * what about probes? Should the PRB format be part of kwiklib or not?
-* Similar to nipy (neuroimaging), MNE (MEEG), astropy (astrophysics data), biopython (genomics)...
+    * later and with very low priority: intracellular possible, only if there are interested contributors.
+* Out of scope: stimulus generation, neuron simulations.
+* **No data I/O or file format specific code in that repo**. Data I/O in kwiklib or Neo exclusively.
+* This will be similar to [*nipy*](http://nipy.org/nipy/stable/faq/why.html) in brain imaging, [*mne*](http://martinos.org/mne/stable/index.html) in MEG/EEG, [*astropy*](http://www.astropy.org/) in astrophysics, [biopython](http://biopython.org/wiki/Main_Page) in bioinformatics.
 * At first: focus on raw data visualization and spike sorting. The rest can come later.
 
 
 ### Contributors and target users
 
-* At first, the framework should be developed primarily for us (CR, MH, SK), then for other people in the lab who are interested (internal project), finally for external users willing to contribute.
-* Need to find power users and contributors experienced in (or willing to learn) Python.
-* We may have the support of the Mozilla Science Lab through the [Interdisciplinary Programming](http://mozillascience.org/bringing-researchers-and-developers-together-a-call-for-proposals/) project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
+* At first, the framework should be developed primarily *by us and for us* (CR, MH, SK), then for other people in the lab who are interested (internal project), and finally for external users willing to contribute.
+* We need to find power users and contributors experienced in (or willing to learn) Python.
+* We may have the support of the [Mozilla Science Lab](http://mozillascience.org/) through the [Interdisciplinary Programming](http://mozillascience.org/bringing-researchers-and-developers-together-a-call-for-proposals/) program ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
 
 
 ### Advantages of using the IPython notebook
 
-* IPython notebook as the main gateway to data analysis in the framework (but not mandatory).
-* Enable easy parallel computing.
-* Enable interactive visualization with Javascript visualization libraries.
-* Enable reproducibility (keep track of all steps to go from raw data to a given figure).
-* Enable distributed work (Python kernel and data on a remote server, rich client on the desktop ==> no need to move the data between servers!).
-* Enable work on mobile devices (smartphones, tablets, chromebooks, etc.).
-* Easy to integrate interactive widgets.
-* Integration with Vispy (GPU-based visualization of big data).
+* [IPython notebook](http://ipython.org/notebook.html) will be the main gateway to data analysis in the framework (but it won't be mandatory).
+* It allows for easy **parallel computing** (multi-core processors, multiple computers).
+* It enables the creation of Web-based graphical controls (sliders, buttons, etc.) to interact with the data and analyses.
+* It enables **fast, dynamic interactive visualization** with Javascript libraries ([mpld3](http://mpld3.github.io/), [d3.js](http://d3js.org/)) and [Vispy](vispy.org) (GPU-based visualization of big data).
+* It leads to **reproducibility** (keep track of all steps to go from raw data to a given figure).
+* It enables **distributed work** (Python kernel and data on a remote server, rich client on the desktop ==> no need to move the data between servers).
+* It works out-of-the-box on **mobile devices** (smartphones, tablets, chromebooks).
 
 
 Features
@@ -95,44 +94,48 @@ Features
 
 ### Data analysis
 
-* filtering methods adapted to extracellular data
-* spike detection methods
-* wrappers to clustering methods in scikit-learn or scipy
-* preprocessing methods (whitening, rescaling...)
-* correlograms
-* stats: ISI, PSTH
-* cluster quality measures
-* template matching
+* Filtering methods adapted to extracellular data
+* Spike detection methods
+* Wrappers to clustering methods in scikit-learn or scipy
+* Custom clustering methods (Python version of klustakwik? or other...)
+* Preprocessing methods (whitening, rescaling...)
+* Correlograms (in Python, C, Cython, or OpenCL)
+* Statistics: ISI, PSTH, etc.
+* Cluster quality measures
+* Template matching
+
 
 ### Visualization
 
-* multi raw signal viewer with vispy, supporting real-time
-* N-D viewer with arbitrary GPU-based projections
-* waveforms
-* cross-correlograms within a pool of clusters
+* Raw data visualization with Vispy, possibly real-time ([example here](https://github.com/vispy/vispy/blob/master/examples/demo/gloo/realtime_signals.py))
+* Visualization of high-dimensional data with arbitrary projections ([demo here with Vispy](https://github.com/vispy/vispy/blob/master/examples/demo/gloo/ndscatter.py))
+* Waveforms
+* Cross-correlograms within a pool of clusters
 
 
 Dependencies
 ------------
 
-* Try *very* hard to be **pure Python**, Cython in the *very* last resort only. The benefits of being pure Python are huge!
+* Try hard to be **pure Python**, Cython in the *very* last resort. The benefits of being pure Python are huge: distributing and installing the package is *considerably* simpler.
 * Only mandatory dependency: NumPy
-* Collection of mostly independent sub-packages, each subpackage depending on specific Python packages:
-    * I/O stuff: kwiklib, neo, h5py
-    * viz stuff: matplotlib, vispy
-    * data analysis stuff: scipy, scikit-learn
-    * interactive computing stuff: ipython
-    * GUI stuff: ipython+vispy, Qt in the last resort
-    * HPC stuff: pycuda/pyopencl, numba, numexpr
-* **Forbidden dependencies**: pandas and PyTables (PITA...)
+* Collection of mostly **independent sub-packages**, each subpackage depending on specific Python libraries:
+    * Data I/O: kwiklib, [neo][neuralensemble.org/neo/), h5py
+    * Visualization: matplotlib, vispy
+    * Data analysis: scipy, scikit-learn
+    * Interactive computing: IPython
+    * GUI: IPython
+    * HPC: PyCUDA/PyOpenCL, Numba, Numexpr, [Blaze](http://blaze.pydata.org/docs/latest/index.html)
+* **Forbidden dependencies**: Pandas, PyTables, Qt (most reported issues and bugs come from these dependencies). We'll replace Pandas by a single class deriving from `ndarray` in NumPy (supporting arbitrary indexing along the first axis), PyTables by h5py (lighter, easier to use), and Qt by IPython.
 
 
 Packaging
 ---------
 
-* Recommend **Anaconda** as Python (3) distribution, and use that for local dev...
-* Create binary packages for kwiklib on binstar
-* For the main ephys package, if it's pure Python, just recommend people to use the master version with git (and `python setupegg.py develop`)
+* We'll only actively support the [**Anaconda**](https://store.continuum.io/cshop/anaconda/) distribution.
+* For local development, we'll use Anaconda 2 with Python 3.4.
+* For automated testing, we'll use Python 2.6+ and Python 3.3+.
+* We'll create binary packages for kwiklib or *phy* on [**binstar**](https://binstar.org/) if they're not pure Python.
+* For the main *phy* package, if it's pure Python, we'll recommend people to use the master version with Git (and put it in the Python path, with an easy command lke `python make dev` to do that reliably on all platforms).
 
 
 Technical details
@@ -140,35 +143,26 @@ Technical details
 
 * Need a special data structure that derives from ndarray, with special index labels (absolute/relative indexing)
 * Decide common conventions, data structures, ontology for the objects (like in sklearn and skimage)
-* Data type/units for spike times: int64 exclusively, in samples, for perfect precision. No floating point data type for spike times, or only convert at the last moment.
-* Data structure for a spike train: int64 (N,)
+* Data type/units for spike times: int64 exclusively, in samples, for perfect precision. No floating point data type for spike times, and convert at the last moment only.
+* Data structure for a single spike train: int64 (N,)
 * Data structure for spike trains: int64 (N, 2) (spike time, cluster index)
 * Maybe provide a *Singleton* `Experiment` class (class-level method `Experiment.get_instance()`) for handling global variables in an interactive session (optional), like the current experiment's metadata, the frequency, etc.
 * Otherwise, use native data structs as much as possible
 * Prefer pure functions over classes as much as possible
-* Favor IPython notebook interactive widgets (HTML, Javascript) over Qt widgets. When using Qt widgets, choose a decoupling model between the client process, and the kernel (using IPython).
-* Advantages of browser widgets:
-    * no Qt = less dependencies
-    * compatible on all systems, always available on a computer
-    * can work on tablets for free!
-    * easier integration with the interactive IPython session
-* **No custom threading/multiprocessing/socket stuff!** only use existing technologies (IPython)
-* Color package (color maps, generation of n different colors, etc.) in vispy
+* **No custom threading/multiprocessing/socket stuff**: use only existing code (IPython)
 
 
 Good practices
 --------------
 
-* set up github, pep8, flake, nose, travis CI, six (support py 2.6+, 3.3+), coveralls, target >90% code coverage (ask Eric Larson's help)
-* if package `xxx`, put a `tests` folder inside (`xxx/tests`) with the unit tests of all modules
-* need logging, maybe copy-paste IPython's configuration system (very good system)
-* if possible, **develop in Python 3 on local dev machines!**
-* first step: minimum viable product: skeleton, no core functionality, github fully configured, importable package
-* then: contribution on pull requests exclusively, even for core developers
-* **independent subpackages**
-* discussions on issue tracker & mailing lists
-* 2 mailing lists: user mailing list, and user mailing list
-* 2 peer review for each PR before merging
+* Set up GitHub, pep8, flake, nose, travis CI, six (support py 2.6+, 3.3+), coveralls, target >90% code coverage (ask Eric Larson's help to boostrap the repository).
+* Testing: for package `xxx`, put a `tests` folder inside (`xxx/tests`) with the unit tests of all modules.
+* Use IPython's configuration system.
+* The first step will be to set up the repository and have an importable (mock) package
+* Then, contributions with Pull Requests exclusively, discussions on GitHub issues and on the dev mailing list.
+* Set up two mailing lists on Google Groups: user mailing list, and dev mailing list.
+* Set up a dev chat room on [Gitter](https://gitter.im).
+* 2 peer review for each PR before merging.
 
 
 Subpackages
