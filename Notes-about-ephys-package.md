@@ -29,6 +29,7 @@ Overview of *phy*
 * Let users be in control of their data.
     * **Today**: users are prisonners of our software. Need a new feature? We have to do it. We are the sole contributors.
     * **Future**: users are in full control of their data and analysis process. They have to invest time learning Python and phy, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. I don't think the argument *"users don't know/want to program"* is valid: they're already using MATLAB for everything except spike sorting.
+    * Possibility to conduct a [short survey](https://docs.google.com/forms/d/1Tdb6Wx_2dA3TS_VjGBSiD8NZIejH3kV-Rv4xskVy19I/viewform) for all of our current users? Basically asking them whether they'd appreciate to have more control on the spike sorting and data analysis processes, at the expense of having to write code instead of clicking buttons in a GUI.
     
 * Make *our* lives easier.
     * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
@@ -63,7 +64,6 @@ Overview of *phy*
 * **In scope: everything related to electrophysiological data**
     * now: HD-MEA extracellular data, including raw data, LFP, spike sorting, etc.
     * later: intracellular possible if there are contributors
-    * much later: EEG? optical imaging? etc. if there are contributors, basically everything that is not brain imaging
 * Out of scope: stimulus generation, neuron simulation
 * **No data I/O or file format specific code in that repo**. Data I/O in kwiklib or Neo exclusively 
     * what about probes? Should the PRB format be part of kwiklib or not?
@@ -75,7 +75,7 @@ Overview of *phy*
 
 * At first, the framework should be developed primarily for us (CR, MH, SK), then for other people in the lab who are interested (internal project), finally for external users willing to contribute.
 * Need to find power users and contributors experienced in (or willing to learn) Python.
-* We should have the support of the Mozilla Science Lab through the [Interdisciplinary Programming](http://mozillascience.org/bringing-researchers-and-developers-together-a-call-for-proposals/) project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
+* We may have the support of the Mozilla Science Lab through the [Interdisciplinary Programming](http://mozillascience.org/bringing-researchers-and-developers-together-a-call-for-proposals/) project ==> we might get a few occasional contributors from the general open source community (not scientists) on short, well-delimited sub-tasks.
 
 
 ### Advantages of using the IPython notebook
