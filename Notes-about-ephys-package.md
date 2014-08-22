@@ -88,6 +88,9 @@ Overview of *phy*
 * It leads to **reproducibility** (keep track of all steps to go from raw data to a given figure).
 * It enables **distributed work** (Python kernel and data on a remote server, rich client on the desktop ==> no need to move the data between servers).
 * It works out-of-the-box on **mobile devices** (smartphones, tablets, chromebooks). See also this [iPad app](https://itunes.apple.com/us/app/computable/id875056565?mt=8).
+* The IPython notebook supports other languages than Python: Julia, MATLAB, R, Haskell, and many others.
+* **Collaborative work** on the notebooks will be possible in the near future, notably in the context of the new [**Jupyter**](https://colaboratory.jupyter.org/welcome/) project. Google Research is involved in this project, and it should bring [IPython notebooks to Google Drive](http://googleresearch.blogspot.fr/2014/08/doing-data-science-with-colaboratory.html).
+* As part of the same project, it will be possible to run an entire Python distribution (with NumPy, Vispy, matplotlib, etc.) *entirely in the Chrome browser*, with zero installation. In other words, analyzing data and running a spike sorting session may require nothing else than the Chrome browser.
 
 
 Features
