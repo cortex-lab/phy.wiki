@@ -62,6 +62,6 @@ Spike sorting algorithms
 
 * Implement a more efficient clustering algorithm: update KK, or try k-means or mean-shift.
 
-* Building a basic framework should be given higher priority than testing new spike sorting algorithms: the framework will considerably facilitate exploratory research.
+* Building a basic framework should be given higher priority than testing new spike sorting algorithms: the framework will considerably facilitate exploratory research. Both can be done in parallel.
 
 
