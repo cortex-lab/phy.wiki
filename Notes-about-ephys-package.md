@@ -87,7 +87,7 @@ Overview of *phy*
 * It enables **fast, dynamic interactive visualization** with Javascript libraries ([mpld3](http://mpld3.github.io/), [d3.js](http://d3js.org/)) and [Vispy](vispy.org) (GPU-based visualization of big data).
 * It leads to **reproducibility** (keep track of all steps to go from raw data to a given figure).
 * It enables **distributed work** (Python kernel and data on a remote server, rich client on the desktop ==> no need to move the data between servers).
-* It works out-of-the-box on **mobile devices** (smartphones, tablets, chromebooks).
+* It works out-of-the-box on **mobile devices** (smartphones, tablets, chromebooks). See also this [iPad app](https://itunes.apple.com/us/app/computable/id875056565?mt=8).
 
 
 Features
