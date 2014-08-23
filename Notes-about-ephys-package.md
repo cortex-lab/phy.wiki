@@ -111,8 +111,8 @@ Features
 
 ### Visualization
 
-* Raw data visualization with Vispy, possibly real-time ([example here](https://github.com/vispy/vispy/blob/master/examples/demo/gloo/realtime_signals.py))
-* Visualization of high-dimensional data with arbitrary projections ([demo here with Vispy](https://github.com/vispy/vispy/blob/master/examples/demo/gloo/ndscatter.py))
+* Raw data visualization with Vispy, possibly real-time ([example here](http://vispy.org/examples/demo/gloo/realtime_signals.html))
+* Visualization of high-dimensional data with arbitrary projections ([demo here with Vispy](http://vispy.org/examples/demo/gloo/ndscatter.html))
 * Waveforms
 * Cross-correlograms within a pool of clusters
 
