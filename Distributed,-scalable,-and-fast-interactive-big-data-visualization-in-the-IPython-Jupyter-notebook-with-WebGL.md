@@ -2,7 +2,7 @@
 
 ### Distributed
 
-In the Big Data era, datasets are massive, and moving them is expensive. Therefore, scientists are increasingly analyzing their data remotely. There is consequently a critical need for *distributed* data analysis and visualization platforms.
+Today's datasets are massive, and moving them is expensive. Therefore, scientists are increasingly analyzing their data remotely. There is consequently a critical need for *distributed* data analysis and visualization platforms.
 
 Deploying data analysis platforms on remote servers also enables users to access their data without installing heavy software components on their local machines.
 
