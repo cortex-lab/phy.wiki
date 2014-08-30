@@ -66,15 +66,15 @@ This ambitious and challenging project can be broken down into a number of small
 * Creating an [IPython popup widget](https://github.com/ipython/ipython/issues/5549)
 * Creating dockable IPython widgets that can be organized within a responsive grid layout ([example](http://layout.jquery-dev.com/index.cfm))
 * Managing simultaneous client-side interactivity and server-side data fetching in the notebook
-* Creating a WebGL backend for Vispy in the notebook
-* Creating a very light numpy.js library
-* Writing user interactivity routines in JavaScript
+* Creating a WebGL offline backend for Vispy in the notebook ([possible starting point: proof of concept showing export of Python/Vispy visualization to JSON, and import in Javascript/WebGL](https://rawgit.com/vispy/experimental/master/cr_vispyjs/test.html))
+* Creating a very light numpy.js library ([possible starting point](https://github.com/mikolalysenko/ndarray))
+* Writing user interactivity routines in JavaScript ([Vispy issue](https://github.com/vispy/vispy/issues/131))
 * Writing a light vispy.js library (gloo interface at first)
 * Designing a MVC framework for data analysis in the IPython notebook, based on backbone.js
-* Managing event loop integration in IPython notebook with Tornado for enabling server-powered animations in the notebook
-* Creating IPython notebook widgets with support for binary WebSockets
+* Managing event loop integration in IPython notebook with Tornado for enabling server-powered animations in the notebook ([see this thread](http://mail.scipy.org/pipermail/ipython-dev/2014-August/014689.html))
+* Creating IPython notebook widgets with support for binary WebSockets ([see this IPython PR](https://github.com/ipython/ipython/pull/6110))
 * Creating IPython notebook widgets with communication-oriented rather than state-oriented protocols
-* Exchanging data between Python and the browser: implementing multiple methods (base64, PNG, binary websockets)
+* Exchanging data between Python and the browser: implementing multiple methods (base64, [PNG](https://github.com/vispy/vispy/issues/132), binary websockets)
 * Improving the experimental VNC backend for Vispy the notebook
 * Writing a linked brushing example with Vispy in the notebook, showing how to link widgets together
 * Writing a multichannel signal viewer in the notebook with real-time server-side data fetching and client-side interactivity (panning and zooming)
