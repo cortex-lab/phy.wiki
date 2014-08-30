@@ -1,3 +1,5 @@
+# Distributed, scalable, and fast interactive big data visualization in the IPython Jupyter notebook with WebGL
+
 ## Features
 
 ### Distributed
