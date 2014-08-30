@@ -61,8 +61,8 @@ Rather than creating new, innovative technology, the challenge will be to make m
 
 This ambitious and challenging project can be broken down into a number of smaller tasks, that may be tackled by interested contributors with various skillsets.
 
-* Creating an IPython popup widget
-* Creating dockable IPython widgets that can be organized within a responsive grid layout
+* Creating an [IPython popup widget](https://github.com/ipython/ipython/issues/5549)
+* Creating dockable IPython widgets that can be organized within a responsive grid layout ([example](http://layout.jquery-dev.com/index.cfm))
 * Managing simultaneous client-side interactivity and server-side data fetching in the notebook
 * Creating a WebGL backend for Vispy in the notebook
 * Creating a very light numpy.js library
