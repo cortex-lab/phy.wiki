@@ -2,7 +2,7 @@ Roadmap
 =======
 
 * This document describes the work to do within the next few months.
-* [Read this document before making any code contribution](https://github.com/kwikteam/phy/blob/master/CONTRIBUTE.md).
+* [Read the CONTRIBUTE document before making any new code contribution](https://github.com/kwikteam/phy/blob/master/CONTRIBUTE.md).
 
 
 ## Overview
