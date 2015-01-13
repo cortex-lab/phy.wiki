@@ -1,5 +1,7 @@
 # Architecture
 
+## Views
+
 **Trait list/ndarray attributes need to change explicitely.**
 
 Meaning no `class.mytrait[:] = ...` but `class.mytrait = ...`.
@@ -29,8 +31,12 @@ FeatureView(DOMWidget):
 
     # List of selected spikes.
     selected_spikes = NDArray()
+```
 
 
+## Clustering
+
+```
 Clustering(object):
     # Spike cluster mapping.
     spike_clusters = NDArray()
@@ -58,11 +64,45 @@ Session(object):
     """Clustering instance."""
     clustering
 
+    """Recording instance."""
+    recording
+```
+
+
+## Data
+
+```
+Recording(object):
+"""Hold data from a given ephys recording."""
+
     """Full path to the .kwik file."""
-    path
+    file_path
 
+    """Dictionary {shank_index: array}."""
+    spike_times
+    spike_clusters
+    cluster_labels
+    cluster_groups
+    cluster_colors
 
+    """Raw data, (nsamples_trace, nchannels_trace) memmapped array."""
+    trace
+
+    """LFP data, (nsamples_lfp, nchannels_lfp) memmapped array."""
+    lfp
+
+    """Dictionary {shank_index: [list_of_channels]}."""
+    channels_map
+
+    """Dictionary with all params used for spike sorting."""
+    sorting_params
+
+    """Dictionary {shank_index: memmapped array}."""
+    features
+    masks
+    waveforms
 
 ```
 
+* We can also try to compute features/waveforms on the fly from the raw data.
 
