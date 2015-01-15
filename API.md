@@ -16,7 +16,7 @@ from phy.io import Kwik, Selector
 from phy.plot import waveforms
 
 myfile = Kwik('myfile.kwik')
-selector = Selector(myfile)  # object that represents a selection of spikes
+selector = Selector(myfile, shank=3)  # object that represents a selection of spikes
 waveforms(myfile, selector=selector)  # display an interactive widget with the waveforms
 selector.clusters = [4, 6]  # select two clusters, the waveforms view is automatically updated
 ```
