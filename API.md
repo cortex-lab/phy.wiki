@@ -12,11 +12,11 @@ sidebar(myfile)  # show the notebook sidebar with info about the file
 ## Showing views
 
 ```python
-from phy.io import Kwik, Selector, kwik_selector
+from phy.io import Kwik, Selector
 from phy.plot import waveforms
 
 myfile = Kwik('myfile.kwik')
-selector = kwik_selector(myfile)  # object that represents a selection of spikes
+selector = Selector(myfile)  # object that represents a selection of spikes
 waveforms(myfile, selector=selector)  # display an interactive widget with the waveforms
 selector.clusters = [4, 6]  # select two clusters, the waveforms view is automatically updated
 ```
@@ -40,6 +40,9 @@ An object that represents a selection of spikes.
 
 ```python
 class Selector(object):
+
+    spike_clusters  # spike ==> cluster mapping
+    all_clusters # list of all clusters
 
     @property
     spikes  # can be set dynamically
