@@ -13,11 +13,13 @@ sidebar(myfile)  # show the notebook sidebar with info about the file
 
 ```python
 from phy.io import Kwik, Selector
-from phy.plot import waveforms
+from phy.html import clusters_widget
+import phy.plot as plt
 
 myfile = Kwik('myfile.kwik')
 selector = Selector(myfile, shank=3)  # object that represents a selection of spikes
-waveforms(myfile, selector=selector)  # display an interactive widget with the waveforms
+clusters_widget(myfile, selection=selector)  # display all clusters
+plt.waveforms(myfile, selector=selector)  # display an interactive widget with the waveforms
 selector.clusters = [4, 6]  # select two clusters, the waveforms view is automatically updated
 ```
 
