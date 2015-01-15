@@ -51,6 +51,8 @@ class Selector(object):
     @property
     clusters  # can be set dynamically
     nclusters  # number of clusters in the selection
+ 
+    max_nspikes  # maximum number of spikes allowed in the selection
 
     def subset(self, proportion=None, nspikes=None)
     """Reduce the current selection and keep a given proportion or number of spikes."""
