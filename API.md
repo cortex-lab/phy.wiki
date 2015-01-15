@@ -62,4 +62,6 @@ class Selector(object):
     def subset(self, proportion=None, nspikes=None)
     """Reduce the current selection and keep a given proportion or number of spikes."""
 
+    def select_from(self, data)
+
 ```
