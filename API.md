@@ -35,33 +35,3 @@ wizard.start()
 ## Reader
 
 `Kwik` is a structure with fields holding data about the experiment.
-
-## Selector
-
-An object that represents a selection of spikes.
-
-```python
-class Selector(object):
-
-    spike_clusters  # spike ==> cluster mapping
-    all_clusters # list of all clusters
-
-    @property
-    spikes  # can be set dynamically
-    nspikes  # number of spikes in the selection
-
-    nclusters_total  # total number of clusters
-    nspikes_total  # total number of spikes
-
-    @property
-    clusters  # can be set dynamically
-    nclusters  # number of clusters in the selection
- 
-    max_nspikes  # maximum number of spikes allowed in the selection
-
-    def subset(self, proportion=None, nspikes=None)
-    """Reduce the current selection and keep a given proportion or number of spikes."""
-
-    def select_from(self, data)
-
-```

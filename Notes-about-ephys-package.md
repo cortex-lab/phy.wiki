@@ -17,29 +17,29 @@ Overview of *phy*
 * Ideally, we could have a prototype soon to "sell" this framework to institutions like the Allen Institute. There is no adopted data analysis framework yet, and this is the opportunity to propose something solid. Also, possibility to collaborate with the *open-ephys* team.
 
 
-### Why? 
+### Why?
 
 * Simplify the workflow for HD-MEA data analysis.
     * **Today**: ndmanager, neuroscope, spikedetekt, klustakwik, klustaviewa, MATLAB = variety of file formats, software, programming languages, which makes the analysis process tedious, long, error-prone (especially while converting between file formats), and not reproducible.
     * **Future**: IPython notebook with kwiklib (data I/O) and phy (data analysis). Unified framework, single programming language, reproducibility with the IPython notebook.
-    
+
 * Let biologists move away from MATLAB to Python. If you still need to be convinced:
     * [Blog post by Lorena Barba](http://lorenabarba.com/blog/why-i-push-for-python/)
     * [Blog post by Luis Pedro Coelho]( http://metarabbit.wordpress.com/2013/10/18/why-python-is-better-than-matlab-for-scientific-software/)
     * [Blog post by Hoyt Koepke](http://www.stat.washington.edu/~hoytak/blog/whypython.html)
     * [Blog post by Almar Klein](http://www.pyzo.org/python_vs_matlab.html)
-    
+
 * Let users be in control of their data.
     * **Today**: users are prisoners of our software. Need a new feature? We have to do it. We are the sole contributors.
     * **Future**: users are in full control of their data and analysis process. They have to invest time learning Python, but they'll be able to do anything they want with their data. And they can contribute back to the project: users = contributors. Our users already know to program since they're already using MATLAB for everything but spike sorting.
     * Possibility to conduct a [short survey](https://docs.google.com/forms/d/1Tdb6Wx_2dA3TS_VjGBSiD8NZIejH3kV-Rv4xskVy19I/viewform) for all of our current users. Basically asking them whether they'd appreciate to have more control on the spike sorting and data analysis processes, at the expense of investing time learning Python.
-    
+
 * Make *our* lives easier.
     * This framework makes exploratory research for spike sorting much easier than with the current software. IPython is designed for exploratory research, but spikedetekt+klustakwik+klustaviewa is not.
-    
+
 * Opportunity to teach good programming practices (including git and Python) to people in the lab (see for example [Software Carpentry](http://software-carpentry.org/), there are [camps in London](http://hpcarcher.github.io/2014-09-16-imperial/)).
-    
-    
+
+
 ### Is this really needed? What's wrong with the current code base?
 
 * The current software works fine and will continue to work for several years. We'll continue to maintain it in the foreseable future.
@@ -170,24 +170,3 @@ Good practices
 * Set up two mailing lists on Google Groups: user mailing list, and dev mailing list.
 * Set up a dev chat room on [Gitter](https://gitter.im).
 * 2 peer review for each PR before merging.
-
-
-Subpackages
------------
-
-* **config**: configuration system (copy from IPython?)
-* **datasets**: toy artificial datasets, functions to easily retrieve classic test datasets (e.g. Ken's intra/extra package), that downloads from a github `data` repo in the organization (see vispy), or from existing data repos (like [CRCNS](https://crcns.org/))
-* **electrode**: everything related to electrodes, probes and MEA
-* **ext**: external packages (six, etc.)
-* **extracellular**: routines related to voltage data (including spike detection, spike extraction, spike alignment...)
-* **html**: tools for IPython notebook
-* **html/static**: CSS, JS and HTML code
-* **plot**: static/interactive data visualization routines
-* **preprocess**: data preprocessing
-* **qt**: everything Qt-related
-* **spike**: routines related to spike data (features, correlograms, ISI, template matching?)
-* **stats**: common statistical routines (PCA, etc.)
-* **testing**: utility for testing (notably unit testing)
-* **utils**: various common utilities 
-
-(taking inspiration from [IPython](https://github.com/ipython/ipython/tree/master/IPython), [vispy](https://github.com/vispy/vispy/tree/master/vispy), [klustaviewa](https://github.com/klusta-team/klustaviewa/tree/kwik/klustaviewa), [sklearn](https://github.com/scikit-learn/scikit-learn/tree/master/sklearn))
