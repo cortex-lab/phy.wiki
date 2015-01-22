@@ -1,71 +1,107 @@
 # Architecture
 
-## Views
 
-**Trait list/ndarray attributes need to change explicitely.**
+* The `Clustering` class holds information about the spike -> cluster
+  assignements, and provides facilities to modify the clustering (notably
+  merge and split methods). It also implements an undo stack to undo/redo
+  all clustering actions.
 
-Meaning no `class.mytrait[:] = ...` but `class.mytrait = ...`.
+* The `Selector` class holds information about the current spike and cluster
+  selection. It provides facilities to ensure that the number of selected
+  spikes does not exceed a specified maximum value.
 
-```
-ClusterView(DOMWidget):
-    # List of all displayed clusters.
-    cluster_labels = NDArray()
+* The `ClusterMetadata` class holds metadata about the clusters, like
+  the color and cluster group. The list of fields is extendable. This class
+  also provides methodso to update these information.
 
-    # List of cluster colors.
-    cluster_colors = NDArray()
+* These classes need to communicate somehow, because the clustering changes
+  regularly during an interactive sorting session. First, the structures
+  holding clustering information are shared, because they hold *pointers*
+  to the underlying data (namely, NumPy arrays and dictionaries). Second,
+  a specific simple system has been designed to let these classes communicate
+  which bits change. This is necessary for performance reasons: only a small
+  part of the data may need to change after a given action, and it would be
+  wasteful to update entire structures rather than just the part that changed.
 
-    # List of selected clusters.
-    selected_clusters = NDArray()
+  An `UpdateInfo` structure (deriving from dict) holds information about what
+  exactly in a clustering has changed (added, updated, or deleted clusters,
+  spikes which have been updated, etc.). How the information is changed
+  is stored in the shared structures instead, not in this `UpdateInfo`
+  structure.
 
+  Methods that change the data need to return an `UpdateInfo` structure.
 
-FeatureView(DOMWidget):
-
-    # List of cluster colors.
-    cluster_colors = NDArray()
-
-    # List of all displayed spikes.
-    spike_labels = NDArray()
-
-    # Spike cluster mapping.
-    spike_clusters = NDArray()
-
-    # List of selected spikes.
-    selected_spikes = NDArray()
-```
-
-
-## Clustering
-
-```
-Clustering(object):
-    # Spike cluster mapping.
-    spike_clusters = NDArray()
-
-    # List of all clusters.
-    @property
-    cluster_labels
-    """Read-only, is cached when spike_clusters is updated."""
-
-    def new_cluster_label()
-
-    @property
-    nclusters
-
-    def merge(cluster_labels, to=None)
-    """If to is None, use new_cluster_label()."""
-
-    def split(spike_labels, to=None)
-    """If to is None, use new_cluster_label()."""
+  All objects need to implement an `update(up)` method that updates them
+  as a function of an `UpdateInfo` instance.
 
 
-Session(object):
-"""Singleton class."""
+TODO:
 
-    """Clustering instance."""
-    clustering
+* Session
 
-    """Recording instance."""
-    recording
+
+```python
+
+class UpdateInfo:
+    description  # optional information about the update
+    spikes  # all spikes affected by the update
+    added  # added clusters
+    deleted  # deleted clusters
+    count_changed  # clusters that have a different count
+    metadata_changed
+
+
+class SortingSession:
+    """High-level class providing all user-exposed actions."""
+
+    global_history = GlobalHistory(clustering, cluster_metadata)
+
+    def _clustering_updated(self, up):
+        # Update the statistics.
+        stats.update(up)
+
+        # Update the selection accordingly.
+        up_selector = selector.update(up)
+
+        # Update the views.
+        waveform_view.update(up_selector)
+
+    def merge(clusters):
+
+        # Merge and return an up object.
+        up = clustering.merge(clusters)
+
+        # Update the cluster metadata.
+        cluster_metadata.update(up)
+
+        # Save the action in the global stack.
+        global_history.action(clustering, cluster_metadata)
+
+        # Update all structures.
+        self._clustering_updated(up)
+
+    def move(clusters, group):
+        up_meta = cluster_metadata.set(clusters, 'group', group)
+        global_history.action(cluster_metadata)
+
+    def undo():
+        up = global_history.undo()
+        self._clustering_updated(up)
+
+    def redo():
+        up = global_history.redo()
+        self._clustering_updated(up)
+
+
+    def start_wizard(self):
+        pass
+
+    def pause_wizard(self):
+        pass
+
+    def reset_wizard(self):
+        pass
+
 ```
 
 
@@ -98,41 +134,6 @@ Recording(object):
     sorting_params
 
     """Dictionary {shank_index: memmapped array}."""
-    features
     masks
-    waveforms
-
-```
-
-* We can also try to compute features/waveforms on the fly from the raw data.
-
-
-## Selector
-
-An object that represents a selection of spikes.
-
-```python
-class Selector(object):
-
-    spike_clusters  # spike ==> cluster mapping
-    all_clusters # list of all clusters
-
-    @property
-    spikes  # can be set dynamically
-    nspikes  # number of spikes in the selection
-
-    nclusters_total  # total number of clusters
-    nspikes_total  # total number of spikes
-
-    @property
-    clusters  # can be set dynamically
-    nclusters  # number of clusters in the selection
-
-    nspikes_max  # maximum number of spikes allowed in the selection
-
-    def subset(self, proportion=None, nspikes=None)
-    """Reduce the current selection and keep a given proportion or number of spikes."""
-
-    def select_from(self, data)
 
 ```
