@@ -11,7 +11,7 @@ raw1.dat
 raw2.dat
 ```
 
-Then create a `params.prm`:
+Then create a `params.prm` (**note the new `output` field**):
 
 ```python
 # Name of the probe, or path to a .prb file.
@@ -61,7 +61,7 @@ phy will create a `.phy` subdirectory and cache intermediate steps there. If the
 
 **There is no support for multiple channel groups or multiple recordings at this point.** phy just makes one run of the pipeline, and everything is saved into `.phy`. If the user wants to make several runs, they create different folders (using relative paths for raw data files). Same thing for multiple clusterings. This will make the code *vastly* simpler, and parallel processing of multiple channel groups becomes trivial. We can provide a command-line option to make this process automatic and transparent to the user.
 
-At the end of the process, the data arrays identified in the `output` dictionary will be exported automatically, in the format determined by the file extension.
+**At the end of the process, the data arrays identified in the `output` dictionary will be exported automatically, in the format determined by the file extension.**
 
 Supported arrays (only the names in bold are activated by default):
 
@@ -81,12 +81,12 @@ Supported extensions:
 * `.mat`
 * ...
 
-**Note**. We could also support the `.kwik` format as output; however I would advise against it for several reasons:
+> **Note**. We could also support the `.kwik` format as output; however I would advise against it for several reasons:
 
-* We want to deprecate Kwik in favor of individual array files.
+> * We want to deprecate Kwik in favor of individual array files.
 * Kwik is not a format like the others, since it gathers many arrays and metadata in a single file. We can't support it like the other formats without making the code much more complex.
 
-What we can do is offer a `phy create-kwik` function that takes a `.prm` and individual arrays as input, for those who have existing pipelines based on Kwik files.
+> What we can do is offer a `phy create-kwik` function that takes a `.prm` and individual arrays as input, for those who have existing pipelines based on Kwik files.
 
 All data arrays can be exported at any time *after* processing, using:
 
