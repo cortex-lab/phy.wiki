@@ -17,21 +17,20 @@ Then create a `params.prm` (**note the new `output` field**):
 # Name of the probe, or path to a .prb file.
 prb_file = '1x32_buzsaki'  # each channel has a unique id: 0, 1, 2...
 
-# Data arrays to export.
-output = dict(
-    spike_times='spike_times.npy',
-    spike_clusters='spike_clusters.npy',
-    cluster_masks='cluster_masks.npy',
-)
+# OR
+probe = {
+    adjacency = [],
+    geometry = {3: [x, y]...}
+}
 
 # Traces parameters
 traces = dict(
     raw_data_files=['raw1.dat', 'raw2.dat'],  # relative paths
-    raw_data_n_channels=32,  # only needed for .dat
-    channel_mapping=[(3, 7),  # column 3 = channel_id 7
-                     (4, 9),  # column 4 = channel_id 9
-                     ...      # missing columns are discarded during processing
-                    ],
+    n_channels=32,  # only needed for .dat
+    channel_site=[(3, 7),  # column 3 = channel_id 7
+                  (4, 9),  # column 4 = channel_id 9
+                  ...      # missing columns are discarded during processing
+                 ],
     offsets=[0., 12345.],  # the offset of each data file, in seconds
     dtype='int16',
     sample_rate=20000,  # in Hz
@@ -41,11 +40,24 @@ traces = dict(
 spikedetekt = dict(
     filter_low=500.,
     ...
+
+    # Data arrays to export.
+    output = dict(
+        spike_times='spike_times.npy',
+    )
+
 )
 
 klustakwik2 = dict(
     num_starting_clusters=100,
     ...
+
+    # Data arrays to export.
+    output = dict(
+        spike_clusters='spike_clusters.npy',
+        cluster_masks='cluster_masks.npy',
+    )
+
 )
 ```
 
