@@ -79,7 +79,7 @@ Supported arrays (only the names in bold are activated by default):
 
 * **`spike_times`** (in seconds): one time per spike
 * **`spike_clusters`** (integers): one cluster_id per spike
-* **`cluster_masks`** (float): one row per cluster (sorted by increasing order)
+* **`mean_waveforms`** (float): one row per cluster (sorted by increasing order), noise channels are zero
 * `raw_waveforms` (float32): one row per spike
 * `filtered_waveforms` (float32): one row per spike
 * `features` (float32): one row per spike
