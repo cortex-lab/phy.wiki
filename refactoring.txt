@@ -1,0 +1,125 @@
+
+BaseStore
+    __init__(self, root_dir)
+    _filename_string
+        .phy/data_store/<name>/chunk_<chunk_id>.npy
+
+    ???
+    _json_path
+    _json_dict
+    metadata
+    save_metadata()
+
+
+    _location(root_dir)
+    _filename(arg1, arg2, kw3=arg3)
+    _store_to_file()
+    _load_from_file()
+
+    describe()
+
+
+
+DataStore(BaseStore)
+    store(kw=arg, data=data)
+    load(kw=arg)
+    delete(kw=arg)
+    concatenate(
+
+
+
+Exporter
+    __init__(self, data_store)
+
+    def spike_times():
+        return concat array
+
+    def export(name, format)
+
+    def save_npy(file, array):
+        pass
+
+
+
+Model
+    __init__(prm_path, data_store=None)
+    prm_path
+
+    _data_store
+    data_store
+
+    ?????
+    metadata -> data_store.metadata
+    save_metadata()
+
+    __getattr__: from prm
+
+
+
+Algorithm
+    name
+    params
+
+    method(arg1, arg2)
+    pipeline: dask dict
+
+    # decorate some methods with:
+    @cache
+    def mymethod(...)
+
+
+
+dask_run(algorithm, data_store=None)
+    algorithm.pipeline
+    data_store saves the output of cached tasks
+    wrap every method with cache logic
+
+
+
+    ClusterStore
+    data_store: source
+    _location
+    _filename_string
+
+
+
+no more view models: views get all the information they need, using polymorphic numpy arrays
+
+
+GUI
+
+def add_my_view():
+    @connect
+    on_select()
+        view.blah = data_store....
+
+
+
+API for top-level programs: spikesort, cluster-auto, cluster-manual
+generate CLI automatically from the API (click library)
+
+
+examples folder
+    how to create a new algorithm
+
+recluster
+    gui.clustering.assign(spike_ids, cluster_ids)
+    ==> on_cluster() event connected to model, cluster store, GUI
+
+
+prb_file = ...
+OR
+probe = {
+    adjacency = [],
+    geometry = {3: [x, y]...}
+}
+
+
+spikedetekt = {
+    param1..
+
+
+    output={
+        spike_times
+    }
+}
