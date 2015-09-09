@@ -37,33 +37,29 @@
 
 ## Data
 
+### Raw data
+
 ```
-Recording(object):
-"""Hold data from a given ephys recording."""
+# With a Kwik file:
+kwik = Kwik('myfile.kwik')  # possibly raw='data.dat'
+data = kwik.traces(recording=0)  # memmapped numpy array
+data = kwik.traces(recording='all')  # concatenated
 
-    """Full path to the .kwik file."""
-    file_path
+# With just a raw data file:
+data = read_dat('data.dat')
+```
 
-    """Dictionary {shank_index: array}."""
-    spike_times
-    spike_clusters
-    cluster_labels
-    cluster_groups
-    cluster_colors
+### Spike data
 
-    """Raw data, (nsamples_trace, nchannels_trace) memmapped array."""
-    trace
+```
+# With a Kwik file:
+kwik = Kwik('myfile.kwik')
+kwik.spike_times(recording=0)
+kwik.spike_clusters(recording=0)
+kwik.features(recording=0)  # ndarray (dense) or SparseCSR instance
+kwik.probe  # MEA instance
 
-    """LFP data, (nsamples_lfp, nchannels_lfp) memmapped array."""
-    lfp
-
-    """Dictionary {shank_index: [list_of_channels]}."""
-    channels_map
-
-    """Dictionary with all params used for spike sorting."""
-    sorting_params
-
-    """Dictionary {shank_index: memmapped array}."""
-    masks
-
+wl = WaveformLoader(traces)
+waveforms = wl.load_at(spike_times[selection])
+features = pca(waveforms)
 ```

@@ -12,9 +12,15 @@ BaseStore
 
 
     _location(root_dir)
-    _filename(arg1, arg2, kw3=arg3)
+    _filename(kw=arg)
     _store_to_file()
     _load_from_file()
+
+    _list_files(kw=arg)
+
+    memmap_concatenated(kw=arg)
+    OR
+    concatenate(kw=arg)
 
     describe()
 
@@ -24,7 +30,6 @@ DataStore(BaseStore)
     store(kw=arg, data=data)
     load(kw=arg)
     delete(kw=arg)
-    concatenate(
 
 
 
