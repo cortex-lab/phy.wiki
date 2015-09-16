@@ -1,35 +1,52 @@
 
+REFACTORING
+utils/array.py
+    delete PartialArray section
+    delete lazy memmap
+
+
+ChunkedArray
+    # chunked along the first axis
+    # each chunk has an idx: 0, 1, 2..
+    # shape, dtype
+    chunks: the same as in dask
+    iter_chunks()
+    chunk(idx)
+
+later: load_npy_stack() => ChunkedArray
+
+
+
+
+
+
 BaseStore
     __init__(self, root_dir)
-    _filename_string
-        .phy/data_store/<name>/chunk_<chunk_id>.npy
-
-    ???
-    _json_path
-    _json_dict
-    metadata
-    save_metadata()
-
-
     _location(root_dir)
-    _filename(kw=arg)
-    _store_to_file()
-    _load_from_file()
 
-    _list_files(kw=arg)
+    _save(filename, array)
+    _open(filename)
 
-    memmap_concatenated(kw=arg)
-    OR
-    concatenate(kw=arg)
+    _delete_file(filename)
+    _delete_subdir(subdir)
 
     describe()
 
 
 
 DataStore(BaseStore)
-    store(kw=arg, data=data)
-    load(kw=arg)
+    _filename_string
+        .phy/data_store/<name>/chunk_<chunk_id>.npy
+    filename(kw=arg)
+
+    save(kw=arg, data=data)
+    open(kw=arg)
     delete(kw=arg)
+
+
+
+save_features(array, chunk_idx)
+
 
 
 
@@ -45,10 +62,15 @@ Exporter
         pass
 
 
+KwikImporter
+    import(self, kwik_path, location)
+
+
 
 Model
     __init__(prm_path, data_store=None)
     prm_path
+    raw_data: memmapped
 
     _data_store
     data_store
@@ -58,7 +80,7 @@ Model
     save_metadata()
 
     __getattr__: from prm
-
+    close()
 
 
 Algorithm
@@ -81,10 +103,11 @@ dask_run(algorithm, data_store=None)
 
 
 
-    ClusterStore
+ClusterStore
     data_store: source
     _location
     _filename_string
+    ...
 
 
 
@@ -102,6 +125,20 @@ def add_my_view():
 
 API for top-level programs: spikesort, cluster-auto, cluster-manual
 generate CLI automatically from the API (click library)
+
+
+
+BaseClusterManualGUI
+    cluster_store
+    data_store
+
+ClusterManualGUI
+TemplateGUI
+
+smaller number of waveforms per cluster as a function of n_clusters
+open .npy, use it, close it, asap
+open .npy, modify it, save it, asap
+
 
 
 examples folder
