@@ -1,4 +1,119 @@
 
+
+
+array_paths = {
+    'features': 'spikes/features.npy'
+    'features_chunk': '{cache}/features/{chunk_id}.npy'
+    ...
+}
+
+
+p = Pipeline()
+p.params = {...}
+
+p.map(f, [..])  # serial or parallel
+
+
+
+
+chunks(array, overlap=?): iterable (chunk_id, chunk_arr, overlap)
+
+save(path, obj)  # array, list of arrays
+load(path)
+
+get_path(name, chunk_id)
+
+
+f
+name
+array
+overlap
+
+
+@p.task_chunked(overlap=..)
+def filtered_data(raw_data, chunk_id=None)
+
+
+
+raw_data => chunks
+map f
+save to chunk path
+if output_path: concat to npy and return the memmapped output array
+
+
+
+
+@p.task
+def raw_data():
+    return np.load(...)
+
+
+@p.task(output_path='...')
+def filtered_data(raw_data):
+    ...
+    raw_data
+    chunks
+    map f
+    save the outputs
+    (concat to a single .npy file)
+
+
+@p.task
+def thresholded(filtered_data):
+    ...
+
+
+@p.task
+def spike_times()
+
+
+p.get('spike_times')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 REFACTORING
 utils/array.py
     delete PartialArray section
