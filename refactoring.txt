@@ -1,15 +1,38 @@
 
+new branch
+mv all old files to _old
+    model
+    kwik
+    session
+    view models
+    cluster store
+    array store
+    data store
+commit
+make tests pass
+(fix logging and tests)
+chunks function
+save/load functions
+create generic pipeline
+test fixtures to generate random array files in npy
+
+click cli
+improve base GUI
+callback view models
+cli and gui apps
+
+
 
 
 array_paths = {
     'features': 'spikes/features.npy'
-    'features_chunk': '{cache}/features/{chunk_id}.npy'
+    'features_chunk': '{cache_dir}/features/{chunk_id}.npy'
     ...
 }
 
 
-p = Pipeline()
-p.params = {...}
+p = Pipeline(root_dir=None, params=None)
+get_path(name, chunk_id)
 
 p.map(f, [..])  # serial or parallel
 
@@ -21,7 +44,6 @@ chunks(array, overlap=?): iterable (chunk_id, chunk_arr, overlap)
 save(path, obj)  # array, list of arrays
 load(path)
 
-get_path(name, chunk_id)
 
 
 f
