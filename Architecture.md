@@ -2,7 +2,7 @@
 
 
 * The `Clustering` class holds information about the spike -> cluster
-  assignements, and provides facilities to modify the clustering (notably
+  assignments, and provides facilities to modify the clustering (notably
   merge and split methods). It also implements an undo stack to undo/redo
   all clustering actions.
 

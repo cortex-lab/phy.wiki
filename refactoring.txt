@@ -1,25 +1,74 @@
 
-new branch
-mv all old files to _old
-    model
-    kwik
-    session
-    view models
-    cluster store
-    array store
-    data store
-commit
-make tests pass
-(fix logging and tests)
-chunks function
-save/load functions
+improve selector/array
+
+chunked array
+    # use the extension
+    read_array(f)
+    write_array(f, data)
+    chunked_array(files, overlap=None): NumPy polymorphic, mmap
+        files can be list of array-like, list of files, list of tuple (func, args)
+        use dask under the hood
+
 create generic pipeline
-test fixtures to generate random array files in npy
+    test fixtures to generate random array files in npy
+    file IO nodes
 
 click cli
-improve base GUI
-callback view models
-cli and gui apps
+clustering GUI with simple callback function as view models
+increase coverage in plot
+
+
+
+
+
+
+
+
+task: params
+input -> output
+
+
+p = Pipeline(params=Params)
+
+class MyTask(Task):
+    param1 = Float(...)
+
+    def requires(self):
+        return [OtherTask()]
+
+    def run(self):
+        pass
+
+
+
+@p.task(params=params, depends='other_task')
+@memoize
+def my_task(input):
+    return output
+
+p.run()  # output the last
+
+p.my_task()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -39,10 +88,7 @@ p.map(f, [..])  # serial or parallel
 
 
 
-chunks(array, overlap=?): iterable (chunk_id, chunk_arr, overlap)
 
-save(path, obj)  # array, list of arrays
-load(path)
 
 
 
@@ -88,86 +134,10 @@ def thresholded(filtered_data):
 @p.task
 def spike_times()
 
-
 p.get('spike_times')
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-REFACTORING
-utils/array.py
-    delete PartialArray section
-    delete lazy memmap
-
-
-ChunkedArray
-    # chunked along the first axis
-    # each chunk has an idx: 0, 1, 2..
-    # shape, dtype
-    chunks: the same as in dask
-    iter_chunks()
-    chunk(idx)
-
-later: load_npy_stack() => ChunkedArray
-
-
-
-
-
-
-BaseStore
-    __init__(self, root_dir)
-    _location(root_dir)
-
-    _save(filename, array)
-    _open(filename)
-
-    _delete_file(filename)
-    _delete_subdir(subdir)
-
-    describe()
 
 
 
@@ -181,43 +151,6 @@ DataStore(BaseStore)
     delete(kw=arg)
 
 
-
-save_features(array, chunk_idx)
-
-
-
-
-Exporter
-    __init__(self, data_store)
-
-    def spike_times():
-        return concat array
-
-    def export(name, format)
-
-    def save_npy(file, array):
-        pass
-
-
-KwikImporter
-    import(self, kwik_path, location)
-
-
-
-Model
-    __init__(prm_path, data_store=None)
-    prm_path
-    raw_data: memmapped
-
-    _data_store
-    data_store
-
-    ?????
-    metadata -> data_store.metadata
-    save_metadata()
-
-    __getattr__: from prm
-    close()
 
 
 Algorithm
@@ -240,14 +173,6 @@ dask_run(algorithm, data_store=None)
 
 
 
-ClusterStore
-    data_store: source
-    _location
-    _filename_string
-    ...
-
-
-
 no more view models: views get all the information they need, using polymorphic numpy arrays
 
 
@@ -264,13 +189,6 @@ API for top-level programs: spikesort, cluster-auto, cluster-manual
 generate CLI automatically from the API (click library)
 
 
-
-BaseClusterManualGUI
-    cluster_store
-    data_store
-
-ClusterManualGUI
-TemplateGUI
 
 smaller number of waveforms per cluster as a function of n_clusters
 open .npy, use it, close it, asap
