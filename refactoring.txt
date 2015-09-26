@@ -1,43 +1,20 @@
 
-improve selector/array
+* refactor array/selection
+* read_array/write_array functions (file extension)
+* chunked_array based on dask
+* basic pipeline based on dask
+    * post task event
+* try memoize with the pipeline
+* map function that works with chunked arrays
+* joblib off the shelf for map (?)
 
-chunked array
-    # use the extension
-    read_array(f)
-    write_array(f, data)
-    chunked_array(files, overlap=None): NumPy polymorphic, mmap
-        files can be list of array-like, list of files, list of tuple (func, args)
-        use dask under the hood
 
-create generic pipeline
-    test fixtures to generate random array files in npy
-    file IO nodes
 
 click cli
 clustering GUI with simple callback function as view models
 increase coverage in plot
 
 
-
-
-
-
-
-
-task: params
-input -> output
-
-
-p = Pipeline(params=Params)
-
-class MyTask(Task):
-    param1 = Float(...)
-
-    def requires(self):
-        return [OtherTask()]
-
-    def run(self):
-        pass
 
 
 
@@ -53,19 +30,37 @@ p.my_task()
 
 
 
+raw data
+spikes
+PCA
+waveforms
+features
 
 
+spike_samples, masks = detect(raw_data)
+
+pcs = pca(raw_data, spike_samples, masks)
 
 
+waveforms = extract(raw_data, spike_samples, masks)
 
+features = project(waveforms, pcs)
 
+params instance passed to all functions
+    params.my_param
 
+internal functions can use joblib's memoize
+map can use IPython.parallel or joblib.parallel
 
+{
+    'raw_data': (read_dat, 'file.dat'),
+    'spikes': (map, (detect, 'raw_data')),
+    'pcs': (pca, ('raw_data', 'spikes')),
+    'waveforms': (map, (extract, 'raw_data', 'spikes')),
+}
 
-
-
-
-
+@memory.cache(cachedir)
+def detect(input)
 
 
 
