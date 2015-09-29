@@ -8,6 +8,11 @@
 * map function that works with chunked arrays
 * joblib off the shelf for map (?)
 
+* do spike reordering later
+
+* dead_channels(32, [1, 3]): generates
+
+
 
 
 click cli
