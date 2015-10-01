@@ -1,182 +1,19 @@
 
-* refactor array/selection
-* read_array/write_array functions (file extension)
-* chunked_array based on dask
-* basic pipeline based on dask
-    * post task event
-* try memoize with the pipeline
-* map function that works with chunked arrays
-* joblib off the shelf for map (?)
+subset(arr)
 
-* do spike reordering later
+* dead_channels(32, [1, 3]) available in PRM
+* {3: None or -1} for dead channels
+* reorder spikes in features/waveforms array according to channel numbers
+* better names for channel mapping
 
-* dead_channels(32, [1, 3]): generates
+do spike reordering later
 
-
-
+plugin system
 
 click cli
 clustering GUI with simple callback function as view models
 increase coverage in plot
 
-
-
-
-
-@p.task(params=params, depends='other_task')
-@memoize
-def my_task(input):
-    return output
-
-p.run()  # output the last
-
-p.my_task()
-
-
-
-
-raw data
-spikes
-PCA
-waveforms
-features
-
-
-spike_samples, masks = detect(raw_data)
-
-pcs = pca(raw_data, spike_samples, masks)
-
-
-waveforms = extract(raw_data, spike_samples, masks)
-
-features = project(waveforms, pcs)
-
-params instance passed to all functions
-    params.my_param
-
-internal functions can use joblib's memoize
-map can use IPython.parallel or joblib.parallel
-
-{
-    'raw_data': (read_dat, 'file.dat'),
-    'spikes': (map, (detect, 'raw_data')),
-    'pcs': (pca, ('raw_data', 'spikes')),
-    'waveforms': (map, (extract, 'raw_data', 'spikes')),
-}
-
-@memory.cache(cachedir)
-def detect(input)
-
-
-
-
-
-
-
-array_paths = {
-    'features': 'spikes/features.npy'
-    'features_chunk': '{cache_dir}/features/{chunk_id}.npy'
-    ...
-}
-
-
-p = Pipeline(root_dir=None, params=None)
-get_path(name, chunk_id)
-
-p.map(f, [..])  # serial or parallel
-
-
-
-
-
-
-
-
-f
-name
-array
-overlap
-
-
-@p.task_chunked(overlap=..)
-def filtered_data(raw_data, chunk_id=None)
-
-
-
-raw_data => chunks
-map f
-save to chunk path
-if output_path: concat to npy and return the memmapped output array
-
-
-
-
-@p.task
-def raw_data():
-    return np.load(...)
-
-
-@p.task(output_path='...')
-def filtered_data(raw_data):
-    ...
-    raw_data
-    chunks
-    map f
-    save the outputs
-    (concat to a single .npy file)
-
-
-@p.task
-def thresholded(filtered_data):
-    ...
-
-
-@p.task
-def spike_times()
-
-p.get('spike_times')
-
-
-
-
-
-
-DataStore(BaseStore)
-    _filename_string
-        .phy/data_store/<name>/chunk_<chunk_id>.npy
-    filename(kw=arg)
-
-    save(kw=arg, data=data)
-    open(kw=arg)
-    delete(kw=arg)
-
-
-
-
-Algorithm
-    name
-    params
-
-    method(arg1, arg2)
-    pipeline: dask dict
-
-    # decorate some methods with:
-    @cache
-    def mymethod(...)
-
-
-
-dask_run(algorithm, data_store=None)
-    algorithm.pipeline
-    data_store saves the output of cached tasks
-    wrap every method with cache logic
-
-
-
-no more view models: views get all the information they need, using polymorphic numpy arrays
-
-
-GUI
 
 def add_my_view():
     @connect
@@ -184,16 +21,8 @@ def add_my_view():
         view.blah = data_store....
 
 
-
 API for top-level programs: spikesort, cluster-auto, cluster-manual
 generate CLI automatically from the API (click library)
-
-
-
-smaller number of waveforms per cluster as a function of n_clusters
-open .npy, use it, close it, asap
-open .npy, modify it, save it, asap
-
 
 
 examples folder
@@ -202,21 +31,3 @@ examples folder
 recluster
     gui.clustering.assign(spike_ids, cluster_ids)
     ==> on_cluster() event connected to model, cluster store, GUI
-
-
-prb_file = ...
-OR
-probe = {
-    adjacency = [],
-    geometry = {3: [x, y]...}
-}
-
-
-spikedetekt = {
-    param1..
-
-
-    output={
-        spike_times
-    }
-}
