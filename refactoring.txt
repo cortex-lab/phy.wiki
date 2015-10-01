@@ -1,33 +1,42 @@
 
-subset(arr)
+plugin system in phy.utils
+
+s = Selector()
+s.attach(clustering)  # update spikes_per_cluster
+s.select(cluster_ids, n_spikes_max)  # raise select event
+
+plugins in cluster.manual: views, actions, clustering, wizard, selector
+
+class Features(Plugin):
+    depends = [Selector]
+    features_path = Unicode()
+    n_views = Int(1)
+
+    def attach_gui(self, gui):
+        gui.actions.shortcut(self.my_action, ...)
+        view = gui.add_view(...)
+
+        @gui.connect
+        def on_select(cluster_ids, spike_ids):
+            view.features = ...
+
+    def my_action(self, arg):
+        pass
+
+
+gui.plugins['wizard']
+
+
+gui.attach('clustering')
+gui.attach('wizard')
+gui.attach('selector')
+
+gui.attach('features')
+gui.attach('waveforms')
+
 
 * dead_channels(32, [1, 3]) available in PRM
-* {3: None or -1} for dead channels
 * reorder spikes in features/waveforms array according to channel numbers
 * better names for channel mapping
+* do spike reordering later
 
-do spike reordering later
-
-plugin system
-
-click cli
-clustering GUI with simple callback function as view models
-increase coverage in plot
-
-
-def add_my_view():
-    @connect
-    on_select()
-        view.blah = data_store....
-
-
-API for top-level programs: spikesort, cluster-auto, cluster-manual
-generate CLI automatically from the API (click library)
-
-
-examples folder
-    how to create a new algorithm
-
-recluster
-    gui.clustering.assign(spike_ids, cluster_ids)
-    ==> on_cluster() event connected to model, cluster store, GUI
