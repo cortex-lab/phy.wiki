@@ -1,10 +1,12 @@
 
-delete rossant branch
-prepare phy issues
 phy.cluster.manual.gui_plugins
-selector
-gui menu for actions
+    selector
+    clustering
+    wizard
+    views
 
+examples/spike_sort.py: python spike_sort.py  # launches the session
+examples/spike_sort.ipynb: interactive
 
 
 # gui_plugins.py
@@ -28,9 +30,7 @@ s.attach(clustering)  # update spikes_per_cluster
 s.select(cluster_ids, n_spikes_max)  # raise select event
 
 
-
 * dead_channels(32, [1, 3]) available in PRM
 * reorder spikes in features/waveforms array according to channel numbers
 * better names for channel mapping
 * do spike reordering later
-
