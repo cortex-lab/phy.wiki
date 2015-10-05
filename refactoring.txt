@@ -1,33 +1,12 @@
 
-phy.cluster.manual.gui_plugins
-    selector
-    clustering
-    wizard
-    views
+* merge ClusterMetadata (just a dict!) with ClusterMetadataUpdater and maybe Clustering
+* continue manualclustering plugin and tests
+* refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
+* view plugins
+
 
 examples/spike_sort.py: python spike_sort.py  # launches the session
 examples/spike_sort.ipynb: interactive
-
-
-# gui_plugins.py
-
-def manual_clustering_gui():
-
-    gui = GUI()
-
-    gui.attach('clustering')
-    gui.attach('selector')
-    gui.attach('wizard')
-
-    gui.attach('features', dimensions=[...])
-    gui.attach('waveforms')
-
-    return gui
-
-
-s = Selector()
-s.attach(clustering)  # update spikes_per_cluster
-s.select(cluster_ids, n_spikes_max)  # raise select event
 
 
 * dead_channels(32, [1, 3]) available in PRM
