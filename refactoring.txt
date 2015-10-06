@@ -1,6 +1,7 @@
 
 continue manual clustering plugin and tests
 refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
+increase coverage with skip tests in gui actions
 
 
 wizard sort pairs by decreasing similarity
