@@ -1,15 +1,21 @@
 
-* merge ClusterMetadata (just a dict!) with ClusterMetadataUpdater and maybe Clustering
-* continue manualclustering plugin and tests
-* refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
-* view plugins
+continue manual clustering plugin and tests
+refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
+
+
+wizard sort pairs by decreasing similarity
+refactor wizard and fix test_wizard_update_group
+
+
+view plugins
+PyQt5 (conda install -c https://conda.anaconda.org/asmeurer pyqt5)
 
 
 examples/spike_sort.py: python spike_sort.py  # launches the session
 examples/spike_sort.ipynb: interactive
 
 
-* dead_channels(32, [1, 3]) available in PRM
-* reorder spikes in features/waveforms array according to channel numbers
-* better names for channel mapping
-* do spike reordering later
+rename channel_mapping to site_label_to_traces_row
+dead_channels(32, [1, 3]) available in PRM
+reorder spikes in features/waveforms array according to channel numbers
+do spike reordering later
