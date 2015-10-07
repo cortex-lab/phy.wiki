@@ -1,22 +1,26 @@
 
 wizard best_similarity strategy
 refactor strategy (not user-settable)
+
+gui_plugins
+    attach_wizard_to_clustering(wizard, clustering)
+    attach_wizard_to_cluster_meta(wizard, cluster_meta)
+
 test clustering actions with wizard in gui_plugins
 
 continue manual clustering plugin and tests
 refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
 increase coverage with skip tests in gui actions
 
-context cache wizard quality/similarity functions
-    but invalidate when undo+new action
-
-kwik_exporter.py
-decide on structure for files with multiple clusterings/shanks
 
 pytest-benchmark
 more test datasets (kwik, npy)
 automated benchmarks on real datasets
 
+context cache wizard quality/similarity functions
+    but invalidate when undo+new action
+
+kwik_exporter.py
 
 
 view plugins
