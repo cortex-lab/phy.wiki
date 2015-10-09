@@ -1,5 +1,4 @@
 
-move gui_plugins to gui_plugin
 cluster stats and actual wizard measures
 continue tests manual clustering plugin
 
