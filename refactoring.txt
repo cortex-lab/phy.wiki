@@ -1,12 +1,10 @@
 
-move gui_plugins to gui_plugin
 cluster stats and actual wizard measures
 continue tests manual clustering plugin
 
 
-refactor Actions.add() and implement Actions.set_shortcut(action, shortcut)
-increase coverage with skip tests in gui actions
 
+increase coverage with skipped tests in gui actions
 
 pytest-benchmark
 more test datasets (kwik, npy)
