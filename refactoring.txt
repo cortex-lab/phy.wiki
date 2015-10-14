@@ -1,8 +1,8 @@
 
 rename channel_mapping to site_label_to_traces_row
 cluster stats and actual wizard measures
-increase coverage with skipped tests in gui actions
 user_config and user_cli
+
 start phyio
 tentative kwikmodel gui
 tentative kwikmodel spikesort
@@ -20,8 +20,8 @@ qt5 compat (conda install -c https://conda.anaconda.org/asmeurer pyqt5)
 
                     @wizard.set_similarity_function
                     def similarity(c, d):
-                        fc = self.stats.mean_features(c)
-                        fd = self.stats.mean_features(d)
+                        fc = mean_features(c)
+                        fd = mean_features(d)
                         ...
 
     ~/.phy/user_config.py
@@ -51,6 +51,7 @@ automated benchmarks on real datasets
 context cache wizard quality/similarity functions
     but invalidate when undo+new action
 
+increase coverage with skipped tests in gui actions
 continue tests manual clustering plugin
 
 
