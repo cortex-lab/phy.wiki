@@ -1,6 +1,7 @@
 
-wizard_created event
-refactor settings
+refactor settings/config
+    move config to settings
+    delete user_settings and only keep internal settings
 
 tentative kwikmodel gui
 tentative kwikmodel spikesort
