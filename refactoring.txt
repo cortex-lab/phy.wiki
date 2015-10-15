@@ -1,5 +1,4 @@
 
-rename channel_mapping to site_label_to_traces_row
 cluster stats and actual wizard measures
 user_config and user_cli
 
@@ -10,7 +9,7 @@ tentative kwikmodel spikesort
 refactor phy.plot
 qt5 compat (conda install -c https://conda.anaconda.org/asmeurer pyqt5)
 
-
+```python
     ~/.phy/plugins/wizard_plugin.py
 
         class WizardPlugin(IPlugin):
@@ -27,21 +26,21 @@ qt5 compat (conda install -c https://conda.anaconda.org/asmeurer pyqt5)
     ~/.phy/user_config.py
 
         c = get_config()
-        c.GUI.default_plugins = ['WizardPlugin']
+        c.CLI.default_plugins = ['WizardPlugin']
         ...
 
     ~/.phy/user_cli.py
 
-        @phycli.command
+        @cli.command
         @require_qt
         def cluster_manual(path):
             gui = GUI()
             ...
             gui.attach('WizardPlugin', stats=stats)
             gui.show()
+```
 
     in phy, try import phyio, and then import user_cli
-
 
 ## Benchmarks and tests
 
