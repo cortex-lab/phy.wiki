@@ -1,9 +1,13 @@
 
-tentative kwikmodel gui
-tentative kwikmodel spikesort
-
+shortcuts system in GUI
 refactor phy.plot
-qt5 compat (conda install -c https://conda.anaconda.org/asmeurer pyqt5)
+
+
+## phy-contrib
+
+kwik gui
+template matching gui
+phy spikesort
 
 
 ## Benchmarks and tests
@@ -22,3 +26,5 @@ continue tests manual clustering plugin
 
 reorder spikes in features/waveforms array according to channel numbers
 kwik_exporter.py
+menu bar
+show shortcuts
