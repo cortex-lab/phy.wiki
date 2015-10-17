@@ -1,11 +1,11 @@
 
-shortcuts system in GUI
 refactor phy.plot
 
 
 ## phy-contrib
 
 kwik gui
+fix broken shortcuts (space etc.)
 template matching gui
 phy spikesort
 
@@ -24,6 +24,9 @@ continue tests manual clustering plugin
 
 ## Later
 
+make all tests pas on os x
+make all tests pas on windows
+fix appveyor
 reorder spikes in features/waveforms array according to channel numbers
 kwik_exporter.py
 menu bar
