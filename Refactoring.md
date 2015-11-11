@@ -50,13 +50,15 @@ As you can see:
 
 **Note that the order of the callback functions is respected when several callback functions are registered for a given event.**
 
-The event system is used throughout the library. For example, the `select(cluster_ids, spike_ids)` is raised by the manual clustering GUI when clusters are selected. Views can connect to this event to update themselves.
+The event system is used throughout the library. For example, the `select(cluster_ids, spike_ids)` event is raised by the manual clustering GUI when clusters are selected. Views can connect to this event to update themselves.
 
 ## Config system
 
 We use `traitlets` for the config system, just like IPython. The config file's location is `~/.phy/phy_config.py`. This file must begin with `c = get_config()` (no import needed). Then, you can specify parameters with `c.SomeClass.some_param = value`.
 
 We also have `Configurable` classes with trait properties with a type and default value. For example, spike detection parameters are defined like this.
+
+Note: currently, there is no automatic loading of the parameters
 
 ## Plugin system
 
@@ -106,7 +108,7 @@ The plugin system (currently implemented in phy-contrib, needs to be ported to p
 
 ## VisPy-based plotting
 
-`phy.plot` implements an entirely generic plotting interface with VisPy. [See this page for more details](VisPy Plot.md).
+`phy.plot` implements an entirely generic plotting interface with VisPy. [See this page for more details](VisPy Plot).
 
 ## Arrays
 
@@ -136,7 +138,7 @@ Currently there is just a wrapper for KlustaKwik2.
 * Clustering-specific views: waveform view, trace view, feature view (not done yet), CCG view (not done yet)
 * Cluster view
 
-The `Wizard` is gone: it has been replaced ("phagocyted") by the cluster view. The cluster view is a sortable HTML table showing all clusters and various quantities like cluster quality. The table can be sorted along any column. There are functions to select the next or previous cluster in the list, according to the current sort order. The logic is implemented in Javascript with Python bindings.
+The `Wizard` is gone: it has been replaced by the cluster view. The cluster view is a sortable HTML table showing all clusters and various quantities like cluster quality. The table can be sorted along any column. There are functions to select the next or previous cluster in the list, according to the current sort order. The logic is implemented in Javascript with Python bindings.
 
 There is also a `ManualClustering` class that can `attach(gui)` to enable manual clustering capabilities to a GUI. This adds the views, the actions, keyboard shortcuts, etc. There are two cluster views:
 
