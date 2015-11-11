@@ -104,7 +104,7 @@ This is how we implement `phy cluster-manual` and other commands in the `phy-con
 
 Again, this is just a convenient wrapper on top of PyQt.
 
-The plugin system (currently implemented in phy-contrib, needs to be ported to phy) allows you to create GUI plugins (just a plugin with a `attach_to_gui(gui)` method), and activate individual plugins when creating a new `GUI`. In other words, to create a new GUI, you instantiate an empty generic GUI and you activate some plugins. For example, the manual clustering GUI is a generic GUI with a `ManualClustering` component and some visualization components (waveform view, feature view, etc.).
+The plugin system (currently implemented in phy-contrib, needs to be ported to phy) allows you to create GUI plugins (just a plugin with a `attach_to_gui(gui)` method), and activate individual plugins when creating a new `GUI`. For example, the manual clustering GUI is a generic GUI with a `ManualClustering` component and some visualization components (waveform view, feature view, etc.).
 
 ## VisPy-based plotting
 
@@ -153,7 +153,3 @@ This is all implemented in `phy.traces`. There are individual and well-tested co
 The spike detection pipeline itself is implemented in `SpikeDetector(Task)`. Mainly, there is a `set_metadata()` method to specify the probe information and the sampling rate, and a `detect(traces)` method to obtain spike times, masks, and waveforms in a traces array. This class can use parallel computing with ipyparallel (need to share the file system).
 
 What has yet to be done is a `phy spikesort` command in `phy-contrib` that uses this to detect spikes in a `.kwik` or `.npy` file.
-
-## Misc notes
-
-* A generic pattern in the code is `B.attach(A)`. This is used to avoid class inheritance, which can sometimes lead to a poor design and smelling code. The idea is that you define a generic object `A` with some API (methods). Now suppose you want to create a particular instance of `A` that implements some custom behavior. What you might want to do is create a subclass, but this is tedious, overkill, and hard to extend. Instead, create a brand new class `B` that implements an `attach(a)` method. In this method, you can use `A`'s API to extend it. This notably allows you to attach several components to an instance. We use this pattern for the `GUI` class (example of the `ManualClustering` component).
