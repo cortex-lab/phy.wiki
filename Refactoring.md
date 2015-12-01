@@ -99,12 +99,10 @@ This is how we implement `phy cluster-manual` and other commands in the `phy-con
 * Actions with global keyboard shortcuts
 * Snippet system that allows the user to call any action by pressing `:` and typing a few keystrokes
 * HTML-based widgets with seamless Python-Javascript communication
-* GUI plugins (not done yet)
+* GUI plugins
 * menu bar (not done yet)
 
 Again, this is just a convenient wrapper on top of PyQt.
-
-The plugin system (currently implemented in phy-contrib, needs to be ported to phy) allows you to create GUI plugins (just a plugin with a `attach_to_gui(gui)` method), and activate individual plugins when creating a new `GUI`. For example, the manual clustering GUI is a generic GUI with a `ManualClustering` component and some visualization components (waveform view, feature view, etc.).
 
 ## VisPy-based plotting
 
