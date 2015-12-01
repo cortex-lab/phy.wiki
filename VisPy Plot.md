@@ -1,16 +1,17 @@
 # VisPy Plot
 
-`phy.plot` contains a generic plotting system based on VisPy. The only reason why this subpackage exists in phy is that VisPy failed at providing a fast high-level plotting interface. This generic subpackage fixes this problem.
+`phy.plot` contains an entirely generic plotting system based on VisPy. The only reason why this subpackage exists in phy is that, unfortunately, VisPy's plotting interface is too complex and far too slow. `phy.plot` is what `vispy.plot` should have been. A separate package that could be named `vispylab` or something might be released in the future.
 
 Compared to VisPy's plotting system, `phy.plot` is vastly simpler and faster, but also much more limited. These limitations are not a problem as far as phy is concerned. This system has been tailored for phy and might not be sufficient for other applications. However, it already enables many plotting use-cases.
 
 This document describes `phy.plot`.
 
+
 ## Introduction
 
-I've been using gloo for some time in my data analysis application, but this is difficult to maintain because of the need to deal with a lot of custom GLSL code. So I've been looking into a way to use a higher-level interface. The scene system in VisPy doesn't provide the performance I need, unfortunately, so I ended up writing my own system on top of gloo.
+Previously, `phy.plot` used gloo directly. This was efficient but difficult to maintain because of the need to deal with a lot of custom GLSL code for every view. Since the plotting system in VisPy is far too slow, I wrote a faster and simpler system directly on top of gloo.
 
-I came up with a very light alternative implementation of shader templating, transforms, visuals, "scene graph", and plotting interface. While the corresponding implementation in VisPy (visuals and scene) takes almost 25k lines, this new implementation only represents 3000 lines of code (with all tests included and 100% code coverage). Of course, the new system is much more limited, but it is also much faster (same speed as pure gloo).
+I came up with a very light alternative implementation of shader templating, transforms, visuals, "scene graph", and plotting interface. While the corresponding implementation in VisPy (visuals and scene) takes almost 25,000 lines of code, this new implementation takes only 2,000 lines of code. Of course, the new system is much more limited, but it is also much faster (same speed as pure gloo).
 
 In this post I'll describe the system and its limitations. Although it has been designed for my own use-cases, it may be also useful to others.
 
@@ -24,63 +25,106 @@ To insert GLSL, I just use regexes and occasionally simple string replaces.
 
 ## Transforms
 
-Like in VisPy, a Transform represents a transformation from one coordinate system to another, on both the CPU and the GPU. It implements two methods: `apply(data)` (CPU version with NumPy) and `glsl(var_name)` with returns a GLSL snippet string implementing that translation, where `var_name` is the name of the GLSL variable to transform. Examples of implemented transforms include `Translate`, `Scale`, `Range(from, to)` (maps a rectangular box into another box), `Subplot` (specific case of Range using a fixed grid), `Clip` (discard pixels outside of a box). It is easy to add new transforms.
+Like in VisPy, a `Transform` represents a transformation from one coordinate system to another, on both the CPU and the GPU. It implements two methods: `apply(data)` (CPU version with NumPy) and `glsl(var_name)` with returns a GLSL snippet string implementing that translation, where `var_name` is the name of the GLSL variable to transform. Examples of implemented transforms include `Translate`, `Scale`, `Range(from, to)` (maps a rectangular box into another box), `Subplot` (specific case of Range using a fixed grid), `Clip` (discard pixels outside of a box). It is easy to add new transforms.
 
 Every transform comes with some parameters (for example, the amount of translation). This can be a string representing a GLSL variable identifier (for example, `u_translate`). Also, if you have something like a subplot, the transform can be parametrized by an attribute (e.g. `a_box_index`) which redirects every vertex to its corresponding subplot.
 
-A TransformChain is a linear list of transforms. There is one and exactly one instance of `GPU()` in the chain, which represents the moment where the data is sent to the GPU. The transform chain also implements an `apply(data)` method that applies all transforms consecutively. GPU-side, it implements an `insert_glsl(vertex, fragment)` method that inserts all GLSL snippets consecutively in the vertex shader, like in:
+A `TransformChain` contains two linear lists of transforms, one for the CPU, one for the GPU. Concatenated, this represents a succession of transforms applied to the data array containing the vertex positions, from the original data coordinate system to normalized data coordinates `[-1, 1]^2`.
+
+The `TransformChain` implements an `apply(data)` method that applies all transforms consecutively.
+
+
+## GLSL inserter
+
+A `GLSLInserter` is an object that can insert GLSL snippets into shaders. It implements `insert_vert(snippet, location)` and `insert_frag(snippet, location)` methods, where `location` can be:
+
+* `header`: declaration of variables
+* `before_transforms`: just before the transforms in the vertex shader
+* `transforms`: where the GPU transforms are applied in the vertex shader
+* `after_transforms`: just after the GPU transforms
+
+There is also a `add_transform_chain(tc)` method, as well as `insert_into_shaders(vert, frag)`.
+
+The GPU transforms of the transform chain are inserted at the position of the special string `gl_Position = transform(some_var_name);` (detected with just a regex):
 
 ```
 vec2 temp = some_var;
-temp = f(temp);
-temp = g(temp);
+temp = transform1(temp);
+temp = transform2(temp);
 ...
 gl_Position = temp;
 ```
 
-This is inserted at the position of the special string `gl_Position = transform(some_var_name);` (detected with just a regex).  The fragment is required because of clipping, which occurs in the fragment shader (there is no name mangling, see limitations at the end of the post).
+Several transform chains can be added and the GPU transforms are all concatenated before the insertion into the vertex shader.
 
-Having the full list of transforms allows you to do an inverse mapping for e.g. picking (not implemented yet).
+The clipping transform requires a special mechanism to insert a `discard` snippet in the fragment shader.
 
 
 ## Visuals
 
-A visual comes with a single gloo Program and a list of transforms. There is a single special variable that represents the data to be transformed. The list of transforms allows the visual to map the data from its original coordinate system to normalized device coordinates [-1, 1]^2.
+A `BaseVisual` comes with a single gloo `Program`, a `TransformChain`, and a `GLSLInserter`. The list of transforms allows the visual to map the data from its original coordinate system to normalized device coordinates [-1, 1]^2. Data normalization is specified in the CPU transforms of the `TransformChain`.
 
-A visual can attach itself to a canvas, which connects the adequate signals (draw, mouse, key, and so on).
+The class implements:
 
-Each visual implements a `set_data(...)` method where you take some high-level parameters and data and populates the visual's program (data baking). You can call `self.apply_cpu_transforms(data)` within `set_data()` in order to apply the CPU transforms to a NumPy array. Typically, data normalization is implemented like this.
+* `set_shader(name)`: `name` is the basename of `phy/plot/glsl/basename.vert|frag` files that contain the GLSL code.
+* `set_primitive_type(t)`
 
-A critical point is that the visual cannot build its program on its own, because the final gloo Program depends on how the visual is placed into the scene. This is specified when you attach the visual to the canvas. In other words, the full list of transforms of a visual is split into two parts:
+This class must be derived in order to implement visuals. These methods need to be overriden:
+
+* `validate(...)` (static): takes a set of keyword argument, validates them, and returns a validated dictionary of the data. This is the place where you ensure that all arrays have the right shape, etc.
+* `vertex_count(...)` (static): return the number of vertices as a function of the data.
+* `set_data(...)`: takes the set of keyword arguments and updates the visual's `program`. This first calls `validate()` so the data is always validated before GPU uploading. You can call `self.transforms.apply_cpu_transforms(data)` here when you want to normalize the data before uploading it to the GPU.
+
+**Note**: A critical point is that the visual cannot build its program on its own, because the final gloo `Program` depends on how the visual is placed into the scene. In other words, when you add the visual to the canvas, another transform chain is appended to the visual (think about subplots for example). In other words, the full list of transforms of a visual is split into two parts:
 
 * Intrinsic transforms: from data coordinates to NDC
 * Extrinsic transforms: from NDC to some position in the scene (subplot, pan & zoom, etc.)
 
-The canvas (actually, its interacts, see below) is responsible for the extrinsic transforms: when you attach the visual to the canvas, the extrinsic transforms are appended to the visual's transform chain, and the program is built. More specifically, this is handled by the canvas' interacts.
+The canvas is responsible for the extrinsic transforms: when you add the visual to the canvas, the extrinsic transforms are appended to the visual's transform chain, and the program is built.
 
 
 ## Interact
 
-An interact defines a list of extrinsic transforms (GPU-only transform chain), as well as mouse/key events that influence the parameters of the transform chain. An example of an interact is PanZoom. Others are Grid (NxM clipped subplots), Boxed (arbitrary positions of subplots with no clipping), Stacked (N plots vertically stacked with no clipping). You can easily define your own by reusing existing transforms.
+An `Interact` defines a list of extrinsic transforms (GPU-only transform chain), as well as mouse/key events that influence the parameters of the transform chain. An example of an interact is `PanZoom`. Others are `Grid` (NxM clipped subplots, like in the feature view), `Boxed` (arbitrary positions of subplots with no clipping, like in the waveform view), `Stacked` (N plots vertically stacked with no clipping, like in the trace view). You can easily define your own interacts.
 
-Interacts can be attached to a canvas. The order of attachment matters (order of the transformations). For example, subplot & panzoom leads to a different UX than panzoom & subplot.
+An `Interact` must override `update_program(program)` and `attach(canvas)`. The first method is called on the programs of all visuals when calling `interact.update()`.
 
-Visuals can only be attached to a canvas after all interacts have been attached to it. This is because a visual's program is built when it is attached, and you need to know the full list of extrinsic transforms from the interacts in order to build the program.
+Several interacts can be attached to a canvas. The order of attachment matters (order of the transformations). For example, subplot & panzoom leads to a different UX than panzoom & subplot.
+
+
+## Canvas
+
+A `BaseCanvas` has the following properties:
+
+* `transforms`: a `TransformChain` instance representing the list of GPU transforms to apply after the visuals.
+* `inserter`: used to insert snippets into visuals' shaders.
+* `visuals`: list of visuals added to the canvas.
+
+You can add a visual with `canvas.add_visual(visual)`. This method appends the canvas' `TransformChain` to the visual's `TransformChain` and builds the final shaders. The `Program` is built at that time.
+
+**Note**: you can only call `visual.set_data(...)` **after** the visual has been added to the canvas, because `set_data(...)` requires `visual.program` which is built in `canvas.add_visual(visual)`.
 
 
 ## Plot
 
-There are several Canvas subclasses: `GridView`, `BoxedView`, `StackedView`. These come with the corresponding interacts pre-attached. They support a subplot syntax, like `c[1, 2].scatter(...)` which would create a new ScatterVisual with an additional `a_box_index` attribute equal to `(1, 2)`.When all subplots have been created, the visuals are built. Visuals of the same type (e.g. scatter) but belonging to different subplots are merged (their attribute arrays are vertically concatenated). Then, they are rendered in a single pass. This means that you can do a 100x100 grid of subplots with a high-level API and still get very high performance!
+The plotting interface itself is implemented in `BaseView` which derives from `BaseCanvas`. The methods are as follows:
 
-Currently, if you want to change the data dynamically, you need to reset the data of all visuals (there's no recompilation though). Currently, once a canvas has been created, you cannot change things like the type of subplot (grid, boxed, ...) or even the number of subplots. It should not be complicated to implement this though, because most of that complexity is already handled by gloo.
+* `clear()`: reset the canvas.
+* `plot()`: add a plot
+* `scatter()`: add a scatter plot
+* `hist()`: add a histogram
+* `build()`: build all added visuals
+* `with building():...`: context manager to call plotting methods. This just called `clear()` at the beginning and `build()` at the end.
 
-There are just three types of visuals currently:
+You can do `canvas[i, j].plot(...)` etc. to add plots to subplots, as defined by the canvas' `TransformChain` and interacts. You can also just do `canvas.plot(..., box_index=(i, j))`.
 
-* scatter (with different colors and sizes, and many types of antialiased markers),
-* plot (multiple line plots rendered in batch),
-* histograms (idem).
+**Note**: the most important feature of this interface is that all plots of the same type, for example all `scatter` visuals that have been added, are all concatenated together within the *same* visual (kind of collections system), even if they. So if you have a 10x10 subplot grid with scatter plots, a *single* `ScatterVisual` is added to the canvas. This leads to very high performance.
 
-I plan to add low-quality, high performance text soon. It would also be straightforward to add images. Antialiased lines and text could be possible with more work.
+There are several Canvas subclasses: `GridView`, `BoxedView`, `StackedView`.
+
+Currently, if you want to change the data dynamically, you need to rebuild the entire canvas. This implies a recompilation of the visuals, which is slow. This will be improved in the future.
+
+A fast, low-quality text visual will be added soon. High-quality text and variable-width antialiased lines might be trickier to implement in this framework, and they're not a high priority at the moment.
 
 
 ## Current limitations
@@ -99,10 +143,10 @@ I plan to add low-quality, high performance text soon. It would also be straight
 
 * Some memory optimizations are not easily possible: for example, if you use a single color for all points in a scatter plot, a big array with one color per vertex is generated. The reason is that when you implement a visual, you need to choose once for all the type of GLSL variable (attribute, uniform, texture), depending on the heterogeneity of the values, and you can't change it afterwards. So if you create a subplot where all points are red, and another one where all points have different colors, this only works if you chose to store colors in an attribute. Glumpy's behavior is smarter here.
 
-* The structure of a scene is hard to change after initialization: programs are compiled at initialization and aren't supposed to be recompiled afterwards. It should be possible to change that without too much work. You'd just need to deattach everything and recreate the visuals. gloo will deal with this seamlessly.
+* No possibility to efficiently update visuals' data dynamically. May be improved soon.
 
 * No name mangling: you need to ensure that you don't use the same GLSL variable names twice in order to avoid name conflicts. I've never encountered this problem in practice. Not bothering with this potential issue makes the implementation much simpler, because I can always assume that I have access to all GLSL variables defined in the vertex shader.
 
-Since this system is driven by my own use-case, I didn't bother fixing these limitations. Nevertheless, despite these limitations, there are many types of plots that can be done.
+Since this system is driven by phy's use-case, I didn't bother fixing these limitations. Nevertheless, despite these limitations, there are many types of plots that can be done.
 
-The code is integrated into my application, but it is completely independent, and it could be released in a separate library at some point if other people request it.
+`phy.plot` is completely standalone and could be released as an independent library in the future.
